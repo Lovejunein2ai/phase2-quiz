@@ -19,12 +19,14 @@
     SI1: "소택", SI2: "전곡", SI3: "후계", SI4: "완골", SI5: "양곡", SI6: "양로", SI7: "지정", SI8: "소해", SI19: "청궁",
     UB1: "정명", UB13: "폐수", UB14: "궐음수", UB15: "심수", UB18: "간수", UB19: "담수", UB20: "비수", UB21: "위수", UB22: "삼초수", UB23: "신수",
     UB25: "대장수", UB27: "소장수", UB28: "방광수", UB40: "위중", UB58: "비양", UB60: "곤륜", UB63: "금문", UB64: "경골", UB65: "속골", UB66: "통곡", UB67: "지음",
+    BL11: "대저", BL17: "격수",
     KD1: "용천", KD2: "연곡", KD3: "태계", KD4: "대종", KD5: "수천", KD7: "부류", KD10: "음곡", KD22: "보랑",
     PC1: "천지", PC3: "곡택", PC4: "극문", PC5: "간사", PC6: "내관", PC7: "대릉", PC8: "노궁", PC9: "중충",
     SJ1: "관충", SJ2: "액문", SJ3: "중저", SJ4: "양지", SJ5: "외관", SJ6: "지구", SJ7: "회종", SJ10: "천정", SJ22: "화료",
-    GB1: "동자료", GB24: "일월", GB25: "경문", GB34: "양릉천", GB36: "외구", GB37: "광명", GB38: "양보", GB40: "구허", GB41: "족임읍", GB43: "협계", GB44: "족규음",
+    GB1: "동자료", GB24: "일월", GB25: "경문", GB34: "양릉천", GB36: "외구", GB37: "광명", GB38: "양보", GB39: "현종", GB40: "구허", GB41: "족임읍", GB43: "협계", GB44: "족규음",
     LV1: "대돈", LV2: "행간", LV3: "태충", LV4: "중봉", LV5: "여구", LV6: "중도", LV8: "곡천", LV13: "장문", LV14: "기문",
-    RN3: "중극", RN4: "관원", RN5: "석문", RN12: "중완", RN14: "거궐", RN17: "단중"
+    RN3: "중극", RN4: "관원", RN5: "석문", RN12: "중완", RN14: "거궐", RN17: "단중",
+    CV12: "중완", CV17: "단중"
   };
 
   const MERIDIANS = [
@@ -123,6 +125,18 @@
     { key: "exit", label: "EXIT (출혈)", short: "출혈" }
   ];
 
+  // Exact data from Photo 3 (8 Influential Points)
+  const INFLUENTIAL_8 = [
+    { key: "Fu", ko: "부회 (腑會)", point: "CV12", color: "#fde047", tip: "육부(Fu)의 회혈 = CV12 (중완, 위 모혈)" },
+    { key: "Qi", ko: "기회 (氣會)", point: "CV17", color: "#fdba74", tip: "기(Qi)의 회혈 = CV17 (단중, 심포 모혈)" },
+    { key: "Bone", ko: "골회 (骨會)", point: "BL11", color: "#7dd3fc", tip: "뼈(Bone)의 회혈 = BL11 (대저)" },
+    { key: "Blood", ko: "혈회 (血會)", point: "BL17", color: "#f472b6", tip: "혈(Blood)의 회혈 = BL17 (격수)" },
+    { key: "Tendons", ko: "근회 (筋會)", point: "GB34", color: "#86efac", tip: "근·힘줄(Tendons)의 회혈 = GB34 (양릉천)" },
+    { key: "Marrow", ko: "수회 (髓會)", point: "GB39", color: "#bef264", tip: "골수(Marrow)의 회혈 = GB39 (현종/절골)" },
+    { key: "Vessels", ko: "맥회 (脈會)", point: "LU9", color: "#fef08a", tip: "혈맥(Vessels)의 회혈 = LU9 (태연, 폐 원혈)" },
+    { key: "Zang", ko: "장회 (臟會)", point: "LV13", color: "#d8b4fe", tip: "오장(Zang)의 회혈 = LV13 (장문, 비 모혈)" }
+  ];
+
   const SCOPES = [
     { key: "all_shu", label: "🖐️ 오수혈 전체 (60혈)" },
     { key: "yin_shu", label: "🌙 음경 오수혈 (30혈)" },
@@ -130,6 +144,7 @@
     { key: "yuan", label: "⭐ 원혈만 (Yuan 12혈)" },
     { key: "yuan_luo_xi", label: "⚡ 원혈·낙혈·극혈 (36혈)" },
     { key: "mu_shu", label: "🎯 복모혈·배수혈 (24혈)" },
+    { key: "influential", label: "🌟 팔회혈 (8 Influential)" },
     { key: "entry_exit", label: "🚪 입혈·출혈 + 예외" },
     { key: "horary_rule", label: "🔥 본혈(Horary)·오행·암기법칙" },
     { key: "mixed_all", label: "🏆 전체 통합 보스전" }
@@ -314,7 +329,11 @@
   }
 
   function needsPrefixChoice(tab, colKey) {
-    return tab === "big" && (colKey === "mu" || colKey === "shu");
+    return tab === "inf" || (tab === "big" && (colKey === "mu" || colKey === "shu"));
+  }
+
+  function infByKey(key) {
+    return INFLUENTIAL_8.find(x => x.key === key);
   }
 
   function setupActiveInputDefaults() {
@@ -328,6 +347,21 @@
   }
 
   function buildBoardBlankItem(tab, code, col) {
+    if (tab === "inf") {
+      const inf = infByKey(code);
+      const answerStr = inf.point;
+      const others = INFLUENTIAL_8.filter(x => x.key !== code).map(x => x.point);
+      const opts = shuffle([answerStr, ...shuffle(others).slice(0, 3)]);
+      return {
+        code,
+        col,
+        answer: answerStr,
+        options: opts,
+        solved: false,
+        wrongCount: 0,
+        hadWrong: false
+      };
+    }
     const m = mByCode(code);
     const val = tab === "shu" ? m.shu[col] : m.big[col];
     const answerStr = String(val);
@@ -375,13 +409,17 @@
         [...PHOTO1_YIN_ORDER, ...PHOTO1_YANG_ORDER].forEach(code => {
           SHU_COLS.forEach(c => allKeys.push({ code, col: c.key }));
         });
-      } else {
+      } else if (boardTab === "big") {
         MERIDIANS.forEach(m => {
           BIG_ROWS.forEach(r => allKeys.push({ code: m.code, col: r.key }));
         });
+      } else {
+        INFLUENTIAL_8.forEach(inf => {
+          allKeys.push({ code: inf.key, col: "inf" });
+        });
       }
 
-      if (preset === "shu_all" || preset === "big_all") picked = allKeys;
+      if (preset === "shu_all" || preset === "big_all" || preset === "inf_all") picked = allKeys;
       else if (preset === "shu_yin") picked = allKeys.filter(k => mByCode(k.code).yinYang === "YIN");
       else if (preset === "shu_yang") picked = allKeys.filter(k => mByCode(k.code).yinYang === "YANG");
       else if (preset === "spring_col") picked = allKeys.filter(k => k.col === "spring");
@@ -414,9 +452,14 @@
     gameSave.mastered[`${boardTab}_${cell.code}_${cell.col}`] = true;
     saveGameSave();
 
-    const m = mByCode(cell.code);
-    const full = ptFull(ptLabel(cell.code, cell.answer));
-    boardStatusMsg = `✅ 정답! ${m.code}(${m.shortKo}) → ${full}${boardCombo >= 3 ? ` (🔥 ${boardCombo}연속!)` : ""}`;
+    if (boardTab === "inf") {
+      const inf = infByKey(cell.code);
+      boardStatusMsg = `✅ 정답! ${inf.key} (${inf.ko}) → ${ptFull(inf.point)}${boardCombo >= 3 ? ` (🔥 ${boardCombo}연속!)` : ""}`;
+    } else {
+      const m = mByCode(cell.code);
+      const full = ptFull(ptLabel(cell.code, cell.answer));
+      boardStatusMsg = `✅ 정답! ${m.code}(${m.shortKo}) → ${full}${boardCombo >= 3 ? ` (🔥 ${boardCombo}연속!)` : ""}`;
+    }
     boardStatusType = "ok";
 
     // Move to next unsolved blank
@@ -443,8 +486,8 @@
     boardCombo = 0;
     boardShake = true;
     playBeepWrong();
-    const m = mByCode(cell.code);
-    boardStatusMsg = `🔊 삐! 오답 (${tried}) — ${m.code}(${m.shortKo}) 다시 생각해 보세요!`;
+    const labelWho = boardTab === "inf" ? `${cell.code}(${infByKey(cell.code).ko})` : `${mByCode(cell.code).code}(${mByCode(cell.code).shortKo})`;
+    boardStatusMsg = `🔊 삐! 오답 (${tried}) — ${labelWho} 다시 생각해 보세요!`;
     boardStatusType = "err";
     boardTypedNum = "";
     renderGameView();
@@ -492,6 +535,13 @@
     ensureAudio();
     if (boardMode === "study") {
       if (boardHideAll) boardRevealed[key] = !boardRevealed[key];
+      if (boardTab === "inf") {
+        const inf = infByKey(code);
+        boardStatusMsg = inf.tip;
+        boardStatusType = "info";
+        renderGameView();
+        return;
+      }
       const m = mByCode(code);
       const val = boardTab === "shu" ? m.shu[col] : m.big[col];
       const pt = ptLabel(code, val);
@@ -713,6 +763,22 @@
     return items;
   }
 
+  function buildInfluentialQuestions() {
+    return INFLUENTIAL_8.map(inf => {
+      const others = INFLUENTIAL_8.filter(x => x.key !== inf.key).map(x => x.point);
+      return {
+        id: `inf_${inf.key}`,
+        badge: "🌟 팔회혈 (8 Influential)",
+        badgeColor: inf.color,
+        prompt: `8 Influential Points — ${inf.key} (${inf.ko}) 는?`,
+        sub: "Photo 3: 팔회혈 표",
+        answer: inf.point,
+        options: shuffle([inf.point, ...shuffle(others).slice(0, 3)]),
+        tip: inf.tip
+      };
+    });
+  }
+
   function getSpeedPool(scope) {
     if (scope === "all_shu") return buildShuQuestions(null);
     if (scope === "yin_shu") return buildShuQuestions("YIN");
@@ -720,11 +786,13 @@
     if (scope === "yuan") return buildBigQuestions(["yuan"]);
     if (scope === "yuan_luo_xi") return buildBigQuestions(["yuan", "luo", "xi"]);
     if (scope === "mu_shu") return buildBigQuestions(["mu", "shu"]);
+    if (scope === "influential") return buildInfluentialQuestions();
     if (scope === "entry_exit") return buildBigQuestions(["entry", "exit"]);
     if (scope === "horary_rule") return buildRuleQuestions();
     return [
       ...buildBigQuestions(["yuan", "luo", "xi", "mu", "shu"]),
       ...buildShuQuestions(null),
+      ...buildInfluentialQuestions(),
       ...buildRuleQuestions()
     ];
   }
@@ -816,6 +884,13 @@
         left: `${m.code} (${m.shortKo})\n배수혈 (Back-Shu)`,
         right: `${m.big.shu}\n(${POINT_NAMES[m.big.shu] || ""})`,
         color: m.color
+      }));
+    } else if (matchScope === "influential") {
+      pairs = shuffle(INFLUENTIAL_8).slice(0, 6).map(inf => ({
+        id: `m_inf_${inf.key}`,
+        left: `${inf.key}\n${inf.ko}`,
+        right: `${inf.point}\n(${POINT_NAMES[inf.point] || ""})`,
+        color: inf.color
       }));
     } else if (matchScope === "shu_spring_sea") {
       const mPick = shuffle(MERIDIANS).slice(0, 6);
@@ -964,8 +1039,9 @@
     const toolbar = `
       <div class="filter-panel" style="margin-bottom:10px;">
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <button class="pill ${boardTab === "shu" ? "active" : ""}" onclick="PG.setBoardTab('shu')">🖐️ 표 1: 오수혈 (Five Element Points)</button>
-          <button class="pill ${boardTab === "big" ? "active" : ""}" onclick="PG.setBoardTab('big')">⭐ 표 2: 원혈·낙·극·모·수·입출 (Big Picture)</button>
+          <button class="pill ${boardTab === "shu" ? "active" : ""}" onclick="PG.setBoardTab('shu')">🖐️ 표 1: 오수혈 (60칸)</button>
+          <button class="pill ${boardTab === "big" ? "active" : ""}" onclick="PG.setBoardTab('big')">⭐ 표 2: 원·낙·극·모·수 (84칸)</button>
+          <button class="pill ${boardTab === "inf" ? "active" : ""}" onclick="PG.setBoardTab('inf')">🌟 표 3: 팔회혈 (8칸)</button>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
           ${boardTab === "shu" ? `
@@ -973,12 +1049,14 @@
             <button class="btn ${boardMode === "quiz" && boardPreset === "shu_yin" ? "primary" : ""}" onclick="PG.startBoard('shu_yin')">🌙 음경만 (30칸)</button>
             <button class="btn ${boardMode === "quiz" && boardPreset === "shu_yang" ? "primary" : ""}" onclick="PG.startBoard('shu_yang')">☀️ 양경만 (30칸)</button>
             <button class="btn ${boardMode === "quiz" && boardPreset === "random15" ? "primary" : ""}" onclick="PG.startBoard('random15')">🎲 랜덤 15칸</button>
-          ` : `
+          ` : boardTab === "big" ? `
             <button class="btn ${boardMode === "quiz" && boardPreset === "yuan_col" ? "fire" : ""}" onclick="PG.startBoard('yuan_col')">⭐ 원혈만 채우기 (12칸)</button>
             <button class="btn ${boardMode === "quiz" && boardPreset === "yuan_luo_xi" ? "primary" : ""}" onclick="PG.startBoard('yuan_luo_xi')">⚡ 원·낙·극 (36칸)</button>
             <button class="btn ${boardMode === "quiz" && boardPreset === "mu_shu_col" ? "primary" : ""}" onclick="PG.startBoard('mu_shu_col')">🎯 복모·배수 (24칸)</button>
             <button class="btn ${boardMode === "quiz" && boardPreset === "entry_exit_col" ? "primary" : ""}" onclick="PG.startBoard('entry_exit_col')">🚪 입·출혈 (24칸)</button>
             <button class="btn ${boardMode === "quiz" && boardPreset === "big_all" ? "primary" : ""}" onclick="PG.startBoard('big_all')">🔥 표 2 전체 (84칸)</button>
+          ` : `
+            <button class="btn ${boardMode === "quiz" && boardPreset === "inf_all" ? "fire" : ""}" onclick="PG.startBoard('inf_all')">🌟 팔회혈 8칸 모두 채우기</button>
           `}
           <button class="btn ${boardMode === "study" ? "active-toggle" : ""}" onclick="PG.setBoardStudy()">👀 정답표 보기</button>
           ${boardMode === "quiz" ? `
@@ -1048,7 +1126,7 @@
             </table>
           </div>
         </div>`;
-    } else {
+    } else if (boardTab === "big") {
       tableHtml = `
         <div class="cheat-section" style="padding:10px; margin-bottom:10px;">
           <div style="overflow-x:auto;">
@@ -1090,6 +1168,45 @@
             </table>
           </div>
         </div>`;
+    } else {
+      tableHtml = `
+        <div class="cheat-section" style="padding:12px; margin-bottom:10px;">
+          <table class="pg-table" style="font-size:0.98rem;">
+            <thead>
+              <tr>
+                <th colspan="2" style="padding:9px; font-size:1rem;">8 Influential Points (팔회혈)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${INFLUENTIAL_8.map(inf => {
+                const key = cellKey("inf", inf.key, "inf");
+                const val = inf.point;
+                const blank = boardMode === "quiz" ? boardBlanks[key] : null;
+                const isActive = boardActiveCell === key;
+                let cellCls = "pg-cell";
+                let disp = `${val} <small style="color:var(--text-muted); font-weight:600;">(${POINT_NAMES[val] || ""})</small>`;
+                if (boardMode === "study" && boardHideAll && !boardRevealed[key]) {
+                  cellCls += " pg-masked";
+                  disp = "?";
+                } else if (blank) {
+                  if (blank.solved) {
+                    cellCls += blank.hadWrong ? " pg-cell-fixed" : " pg-cell-ok";
+                  } else {
+                    cellCls += isActive ? (boardShake ? " pg-cell-active pg-shake" : " pg-cell-active") : " pg-cell-blank";
+                    disp = isActive ? "✎" : "?";
+                  }
+                }
+                return `
+                  <tr>
+                    <td style="background:${inf.color}; color:#0f172a; font-weight:900; width:46%; padding:10px 8px;">
+                      ${inf.key} <small style="font-weight:700;">(${inf.ko})</small>
+                    </td>
+                    <td class="${cellCls}" style="padding:10px 8px; font-size:1.05rem;" onclick="PG.clickCell('${key}','${inf.key}','inf')">${disp}</td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`;
     }
 
     // Active Keypad / Completion Panel
@@ -1111,12 +1228,19 @@
           </div>`;
       } else if (boardActiveCell && boardBlanks[boardActiveCell]) {
         const cell = boardBlanks[boardActiveCell];
-        const m = mByCode(cell.code);
-        const colLabel = boardTab === "shu"
-          ? SHU_COLS.find(c => c.key === cell.col).label
-          : BIG_ROWS.find(r => r.key === cell.col).label;
+        const inf = boardTab === "inf" ? infByKey(cell.code) : null;
+        const m = inf ? null : mByCode(cell.code);
+        const colLabel = inf
+          ? inf.ko
+          : boardTab === "shu"
+            ? SHU_COLS.find(c => c.key === cell.col).label
+            : BIG_ROWS.find(r => r.key === cell.col).label;
+        const badgeColor = inf ? inf.color : m.color;
+        const badgeText = inf ? inf.key : `${m.code} (${m.shortKo})`;
         const needPrefix = needsPrefixChoice(boardTab, cell.col);
-        const prefixList = cell.col === "mu" ? ["LU", "ST", "RN", "LV", "GB"] : ["UB"];
+        const prefixList = inf
+          ? ["CV", "BL", "GB", "LU", "LV"]
+          : (cell.col === "mu" ? ["LU", "ST", "RN", "LV", "GB"] : ["UB"]);
 
         let inputArea = "";
         if (boardInputStyle === "keypad") {
@@ -1159,8 +1283,8 @@
           <div class="quiz-card" style="padding:14px; margin-bottom:10px; border-color:var(--accent);">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px;">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span class="badge" style="background:${m.color}; color:#0f172a; font-size:0.85rem;">${m.code} (${m.shortKo})</span>
-                <span style="font-weight:800; font-size:1rem;">${colLabel}</span>
+                <span class="badge" style="background:${badgeColor}; color:#0f172a; font-size:0.85rem;">${esc(badgeText)}</span>
+                <span style="font-weight:800; font-size:1rem;">${esc(colLabel)}</span>
               </div>
               <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">
                 ${solvedCount}/${totalBlanks} 완료 · 실수 ${boardMistakes} · 🔥 ${boardCombo}
@@ -1294,6 +1418,7 @@
       { key: "luo", label: "🔗 낙혈 (Luo)" },
       { key: "mu", label: "🎯 복모혈 (Mu)" },
       { key: "back_shu", label: "🦴 배수혈 (Shu)" },
+      { key: "influential", label: "🌟 팔회혈 (8 Influential)" },
       { key: "shu_spring_sea", label: "🔥 형혈·합혈" },
       { key: "mixed", label: "🏆 혼합 6쌍" }
     ];
@@ -1372,7 +1497,7 @@
     setBoardTab(t) {
       ensureAudio();
       boardTab = t;
-      startBoardChallenge(t === "shu" ? "shu_all" : "yuan_col");
+      startBoardChallenge(t === "shu" ? "shu_all" : t === "big" ? "yuan_col" : "inf_all");
     },
     setBoardStudy() {
       boardMode = "study";
@@ -1428,15 +1553,19 @@
     hintBoard() {
       if (!boardActiveCell || !boardBlanks[boardActiveCell]) return;
       const cell = boardBlanks[boardActiveCell];
-      const m = mByCode(cell.code);
       const ans = cell.answer;
       let hint = `💡 첫 글자 힌트: ${ans.slice(0, 1)}...`;
-      if (boardTab === "shu" && m.yinYang === "YIN" && cell.col === "stream") {
-        hint += " (음경 수혈 = 원혈!)";
-      } else if (boardTab === "big" && cell.col === "yuan" && m.yinYang === "YIN") {
-        hint += ` (음경 원혈 = 수혈 ${m.shu.stream}!)`;
-      } else if (POINT_NAMES[ptLabel(cell.code, ans)]) {
-        hint += ` · 혈명: ${POINT_NAMES[ptLabel(cell.code, ans)]}`;
+      if (boardTab === "inf") {
+        if (POINT_NAMES[ans]) hint = `💡 혈명 힌트: ${POINT_NAMES[ans]} (${ans.slice(0, 2)}...)`;
+      } else {
+        const m = mByCode(cell.code);
+        if (boardTab === "shu" && m.yinYang === "YIN" && cell.col === "stream") {
+          hint += " (음경 수혈 = 원혈!)";
+        } else if (boardTab === "big" && cell.col === "yuan" && m.yinYang === "YIN") {
+          hint += ` (음경 원혈 = 수혈 ${m.shu.stream}!)`;
+        } else if (POINT_NAMES[ptLabel(cell.code, ans)]) {
+          hint += ` · 혈명: ${POINT_NAMES[ptLabel(cell.code, ans)]}`;
+        }
       }
       boardStatusMsg = hint;
       boardStatusType = "info";
