@@ -134,12 +134,13 @@
     /* Mode Tabs */
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 820px) {
       .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+      .mode-tab.game-tab { grid-column: span 2; }
     }
     .mode-tab {
       background: var(--bg-card);
@@ -514,6 +515,203 @@
       margin: 10px 0;
     }
     .hidden { display: none !important; }
+
+    /* Point Game (오수혈·원혈 암기 게임) */
+    .pg-top-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pg-subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pg-subtab {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .pg-subtab.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+    .pg-records {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .pg-status {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 13px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .pg-status.ok { border-left-color: var(--ok); background: var(--ok-bg); color: var(--text); }
+    .pg-status.err { border-left-color: var(--err); background: var(--err-bg); color: var(--text); }
+    @keyframes pgShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .pg-shake { animation: pgShake 0.35s ease; }
+    .pg-prefix-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pg-px-btn {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .pg-px-btn.active {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pg-display-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pg-num-display {
+      flex: 1;
+      background: var(--bg-elev);
+      border: 2px solid var(--accent);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+    .pg-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pg-key {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .pg-key:active { transform: scale(0.96); background: var(--bg-hover); }
+    .pg-key.fn { color: var(--fire); }
+    .pg-key.go {
+      background: linear-gradient(135deg, #0284c7, #16a34a);
+      border-color: transparent;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+    .pg-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .pg-opt-btn {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      touch-action: manipulation;
+    }
+    .pg-opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-hover); }
+    .pg-opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .pg-opt-btn.wrong { border-color: var(--err); background: var(--err-bg); }
+    .pg-pt-code { font-size: 1.15rem; font-weight: 900; }
+    .pg-pt-ko { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    table.pg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    table.pg-table th, table.pg-table td {
+      border: 1px solid var(--border);
+      padding: 6px 4px;
+      min-width: 38px;
+    }
+    table.pg-table th { background: var(--bg-elev); font-weight: 800; }
+    .pg-cell { cursor: pointer; font-weight: 700; user-select: none; }
+    .pg-cell:hover { background: var(--bg-hover); }
+    .pg-cell-blank { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); font-weight: 900; }
+    .pg-cell-active {
+      background: rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent) inset;
+      font-weight: 900;
+    }
+    .pg-cell-ok { background: var(--ok-bg); color: var(--ok); font-weight: 900; }
+    .pg-cell-fixed { background: var(--fire-bg); color: var(--fire); font-weight: 900; }
+    .pg-masked { background: var(--bg-elev); color: transparent; text-shadow: 0 0 8px var(--text-muted); }
+    .pg-match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .pg-match-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .pg-match-card {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      min-height: 82px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+    .pg-match-card.flipped { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+    .pg-match-card.matched { background: var(--ok-bg); opacity: 0.72; }
+    .pg-match-tag { font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .pg-match-txt { font-size: 0.92rem; font-weight: 800; line-height: 1.3; }
   </style>
 </head>
 <body>
@@ -537,6 +735,7 @@
       <div class="mode-tab" data-mode="mock" onclick="startMockExam()">🎯 실전 모의고사 (30제)</div>
       <div class="mode-tab" data-mode="cram" onclick="switchMode('cram')">📖 한눈에 암기 리스트</div>
       <div class="mode-tab" data-mode="cheat" onclick="switchMode('cheat')">📊 핵심 특정혈·오답교정표</div>
+      <div class="mode-tab game-tab" data-mode="game" onclick="switchMode('game')">🎮 오수혈·원혈 암기 게임</div>
     </div>
 
     <!-- Stats Row -->
@@ -658,6 +857,9 @@
         </table>
       </div>
     </div>
+
+    <!-- POINT MEMORY GAME VIEW -->
+    <div id="viewGame" class="hidden"></div>
   </div>
 
   <!-- Load Question Banks (Offline & Web compatible with cache-busting!) -->
@@ -666,6 +868,7 @@
   <script src="q_past_2023_27q.js?v=20261212_01"></script>
   <script src="q_past_co450.js?v=20261212_01"></script>
   <script src="q_guideline.js?v=20261212_01"></script>
+  <script src="point_game.js?v=20261215_01"></script>
 
   <script>
     const DECKS = [
@@ -879,7 +1082,7 @@
     }
 
     function reshuffleCurrent() {
-      if (currentMode === "cheat") switchMode("quiz", false);
+      if (currentMode === "cheat" || currentMode === "game") switchMode("quiz", false);
       if (isMockMode) {
         startMockExam();
         return;
@@ -891,10 +1094,12 @@
       isMockMode = true;
       currentMode = "mock";
       updateModeTabs();
+      document.getElementById("statsBar").classList.remove("hidden");
       document.getElementById("filterPanel").classList.add("hidden");
       document.getElementById("viewQuiz").classList.remove("hidden");
       document.getElementById("viewCram").classList.add("hidden");
       document.getElementById("viewCheat").classList.add("hidden");
+      document.getElementById("viewGame").classList.add("hidden");
 
       // Prioritize real past exam questions just like the actual 30-question Phase II exam!
       const pastPool = [...ALL_QUESTIONS.filter(q => q.past)];
@@ -918,12 +1123,16 @@
       if (mode !== "mock") isMockMode = false;
       updateModeTabs();
 
-      document.getElementById("filterPanel").classList.toggle("hidden", mode === "cheat" || mode === "mock");
+      document.getElementById("statsBar").classList.toggle("hidden", mode === "game");
+      document.getElementById("filterPanel").classList.toggle("hidden", mode === "cheat" || mode === "mock" || mode === "game");
       document.getElementById("viewQuiz").classList.toggle("hidden", mode !== "quiz" && mode !== "mock");
       document.getElementById("viewCram").classList.toggle("hidden", mode !== "cram");
       document.getElementById("viewCheat").classList.toggle("hidden", mode !== "cheat");
+      document.getElementById("viewGame").classList.toggle("hidden", mode !== "game");
 
-      if (rebuild && (mode === "quiz" || mode === "cram")) {
+      if (mode === "game" && window.PG) {
+        window.PG.render();
+      } else if (rebuild && (mode === "quiz" || mode === "cram")) {
         rebuildQueue(false);
       }
     }
