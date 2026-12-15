@@ -1,0 +1,455 @@
+window.PHASE2_BANKS = window.PHASE2_BANKS || {};
+
+// 🔥 2024년 실전 기출 원문 30문항 전체 (Official Answer Key 100% 검증 + 구 족보 오답 교정 포함)
+window.PHASE2_BANKS.past_2024 = [
+  {
+    id: "P24-01",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #1",
+    cat: "Zang-Fu",
+    q: "Which organ opens at the eyes?",
+    ko: "눈(Eyes)으로 개규(open)하는 장부는?",
+    options: ["Kidney", "Liver", "Heart", "Lungs"],
+    answer: 1,
+    exp: "간개규우목(Liver opens into the eyes). 참고: 심=혀(Tongue), 비=입(Mouth), 폐=코(Nose), 신=귀 및 이음(Ears & two lower orifices)."
+  },
+  {
+    id: "P24-02",
+    deck: "past_2024",
+    past: true,
+    freq: 3,
+    source: "2024 기출 #2 (2023·27Q 반복)",
+    cat: "Diagnosis",
+    q: "Which of the following is NOT one of the TCM Four Diagnostic Methods?",
+    ko: "한의학 사진법(망·문·문·절)에 해당하지 않는 것은?",
+    options: ["Palpation", "Hearing", "Speaking", "Smelling"],
+    answer: 2,
+    exp: "매년 반복 출제! 4진법은 망(Inspection/Observing), 문(Auscultation/Hearing & Olfaction/Smelling), 문(Inquiring/Asking), 절(Palpation)입니다. Speaking은 해당하지 않습니다."
+  },
+  {
+    id: "P24-03",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #3",
+    cat: "Zang-Fu",
+    q: "Loose stools with undigested food indicates which of the following?",
+    ko: "소화되지 않은 음식물이 섞인 묽은 변(완곡불화)은 다음 중 무엇을 나타내는가?",
+    options: [
+      "Spleen Qi deficiency",
+      "Stomach Qi deficiency",
+      "Liver Qi deficiency",
+      "Urinary Bladder Qi deficiency"
+    ],
+    answer: 0,
+    exp: "비주운화 기능 저하로 음식물이 소화되지 않고 섞여 나오는 묽은 변은 비기허(Spleen Qi deficiency, 심하면 비신양허)의 대표 증상입니다."
+  },
+  {
+    id: "P24-04",
+    deck: "past_2024",
+    past: true,
+    freq: 4,
+    source: "2024 기출 #4",
+    cat: "Diagnosis",
+    q: "A 36-year-old male patient has a 102.2°F fever. The patient also sweats, feels thirsty, the pulse is surging and rapid, and the tongue is red with a yellow coating. He is also slightly constipated. What is the Six Stage differentiation?",
+    ko: "102.2°F 고열, 발한, 갈증, 홍대삭맥, 홍설 황태, 약간의 변비를 보이는 36세 남성 환자의 육경변증 진단은?",
+    options: ["Tai Yang", "Yang Ming", "Shao Yang", "Jue Yin"],
+    answer: 1,
+    exp: "고열 + 땀 + 갈증 + 홍삭맥 + 황태 + 변비 = 전형적인 양명병(Yang Ming stage)입니다."
+  },
+  {
+    id: "P24-05",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #5",
+    cat: "Diagnosis",
+    q: "The radial pulse is divided into three sections. Which of the following is NOT one of the sections?",
+    ko: "촌구맥은 세 부위로 나뉜다. 다음 중 맥진 3부위가 아닌 것은?",
+    options: ["Li (or Yi)", "Cun", "Guan", "Chi"],
+    answer: 0,
+    exp: "맥진 3부위는 촌(Cun)·관(Guan)·척(Chi)입니다. Li(또는 2차 복원본의 Yi)는 존재하지 않습니다."
+  },
+  {
+    id: "P24-06",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #6",
+    cat: "Diagnosis",
+    q: "In Eight-Principle diagnosis, a Slow pulse (Chi Mai, <60 bpm) primarily indicates which pattern?",
+    ko: "팔강변증에서 지맥(Slow pulse)은 주로 어떤 병증을 나타내는가?",
+    options: ["Dampness", "Dryness", "Cold", "Wind"],
+    answer: 2,
+    exp: "지맥(Slow)=한증(Cold), 삭맥(Rapid)=열증(Heat), 부맥(Floating)=표증, 침맥(Deep)=리증, 무력=허증, 유력=실증."
+  },
+  {
+    id: "P24-07",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #7 (⚠️ 보기 주의)",
+    cat: "Zang-Fu",
+    q: "A patient has chronic diarrhea, hemorrhoids, prolapsed anus, cold limbs, poor appetite, desire for warm drinks, pale tongue, and a thin-weak-deep pulse. What is the TCM pattern differentiation?",
+    ko: "만성 설사, 치질, 탈항(prolapsed anus), 사지냉, 식욕부진, 따뜻한 물 선호, 담설, 침세약맥이 나타날 때 변증은?",
+    options: [
+      "Cold Invading Large Intestine",
+      "Large Intestine Collapse",
+      "Dry Large Intestine",
+      "Cold Large Intestine"
+    ],
+    answer: 1,
+    exp: "⚠️ 2024 공식 정답 B! 만성 설사 + 치질 + 탈항(Prolapsed anus, 하함/허탈 징후)이 핵심이며, 대장 변증 보기 중 대장허탈(Large Intestine Collapse, 비기하함/비양허 연관)이 정답입니다."
+  },
+  {
+    id: "P24-08",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #8",
+    cat: "Zang-Fu",
+    q: "Dry cough with little sputum, weak voice, night sweats, tiredness, dry mouth and throat, normal tongue color without coating, and a floating-empty pulse indicate:",
+    ko: "가래 적은 마른기침, 약한 목소리, 도한, 피로, 구건·인건, 무태설, 부허맥이 나타날 때 변증은?",
+    options: [
+      "Lung Dryness",
+      "Damp Phlegm Obstructing Lung",
+      "Lung Qi Deficiency",
+      "Lung Yin Deficiency"
+    ],
+    answer: 3,
+    exp: "마른기침 + 도한(Night sweats) + 무태설(No coating) + 부허맥(Floating-empty) = 폐음허(Lung Yin Deficiency). 단순 폐조(Lung Dryness)는 도한이나 무태설까지 가지 않습니다."
+  },
+  {
+    id: "P24-09",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #9",
+    cat: "Zang-Fu",
+    q: "All of the following are examples of Stomach Qi Rebelling Upwards EXCEPT:",
+    ko: "다음 중 위기상역(Stomach Qi Rebelling Upwards)의 증상이 아닌 것은?",
+    options: ["Sighing", "Belching", "Hiccuping", "Vomiting"],
+    answer: 0,
+    exp: "트림(Belching), 딸꾹질(Hiccuping), 구토(Vomiting), 오심(Nausea)은 모두 위기상역입니다. 한숨(Sighing, 탄식)은 간기울결(Liver Qi Stagnation)의 증상입니다! (변형 기출에서는 Sinking이 오답 보기로 나오기도 함)"
+  },
+  {
+    id: "P24-10",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #10",
+    cat: "Zang-Fu",
+    q: "Which of the following Large Intestine patterns has the clinical manifestation of constipation with small, bitty (pebble-like) stools aggravated by emotional stress?",
+    ko: "토끼똥처럼 작게 끊어지는 변비(bitty stools)와 복부 창통이 기분에 따라 악화되는 대장 변증은?",
+    options: [
+      "Large Intestine Dryness",
+      "Qi Stagnation in the Large Intestine",
+      "Damp Heat in the Large Intestine",
+      "Large Intestine Cold"
+    ],
+    answer: 1,
+    exp: "Bitty stools(잘게 끊어지는 변) + 복부 창만 + 감정 스트레스에 따른 변화 = 대장기체(Qi Stagnation in the Large Intestine / 간기울결 파급)."
+  },
+  {
+    id: "P24-11",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #11",
+    cat: "Zang-Fu",
+    q: "A patient has fine tremors, facial tic, dizziness, blurred vision, numbness/tingling of limbs, poor memory, insomnia, scanty periods, a pale tongue, and a fine-wiry pulse. What is the TCM pattern?",
+    ko: "미세한 떨림, 안면 틱, 어지럼, 시야 흐림, 사지 저림, 과소월경, 담설, 세현맥이 나타날 때 변증은?",
+    options: [
+      "Liver Qi Stagnation",
+      "Liver Fire Blazing",
+      "Liver Blood Deficiency Generating Wind",
+      "Simple Liver Blood Deficiency"
+    ],
+    answer: 2,
+    exp: "간혈허 증상(어지럼, 시야 흐림, 사지마목, 과소월경, 담설, 세맥) + 내풍 증상(Fine tremors, facial tic, 현맥) = 혈허생풍(Liver Blood Deficiency Generating Wind)!"
+  },
+  {
+    id: "P24-12",
+    deck: "past_2024",
+    past: true,
+    freq: 3,
+    source: "2024 기출 #12 (2023·27Q 반복)",
+    cat: "Zang-Fu",
+    q: "A patient has epigastric fullness and pain, thirst with NO desire to drink, nausea, feeling of heat, dull-yellow complexion, sticky taste, red tongue with sticky yellow coating, and a slippery-rapid pulse. What is the diagnosis?",
+    ko: "심하비만·통증, 갈증은 나나 마시고 싶지 않음, 오심, 열감, 어두운 황색 안색, 황니태, 활삭맥의 진단은?",
+    options: [
+      "Stomach Phlegm Fire",
+      "Stomach Fire",
+      "Stomach Yin Deficiency",
+      "Stomach Damp-Heat"
+    ],
+    answer: 3,
+    exp: "'Thirst with no desire to drink(갈불욕음: 열 때문에 입은 마르나 습 때문에 마시기 싫음)' + 끈적한 입맛 + 황니태 + 활삭맥 = 비위습열(Stomach/Spleen Damp-Heat)의 결정적 단서입니다!"
+  },
+  {
+    id: "P24-13",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #13",
+    cat: "Special Points",
+    q: "What is the Confluent point of the Girdling (Dai) Vessel?",
+    ko: "대맥(Dai Mai / Girdling Vessel)의 팔맥교회혈은?",
+    options: ["BL62 (Shenmai)", "KI6 (Zhaohai)", "SJ5 (Waiguan)", "GB41 (Zulinqi)"],
+    answer: 3,
+    exp: "대맥(Dai Vessel) = GB41 족임읍(Zulinqi)! 짝을 이루는 양유맥(Yang Wei)은 SJ5 외관입니다."
+  },
+  {
+    id: "P24-14",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #14 (⚠️ 정확히 암기)",
+    cat: "Point & Needling",
+    q: "Which point treats palpitation, pain in the chest, spasmodic pain of the little finger, feverish sensation in the palm, enuresis, dysuria, and pruritus (itching) of the external genitalia?",
+    ko: "심계, 흉통, 새끼손가락 경련통, 손바닥 열감과 함께 유뇨·배뇨곤란·외음부 가려움증(음양)을 치료하는 경혈은?",
+    options: ["LU10 (Yuji)", "HT8 (Shaofu)", "SP4 (Gongsun)", "ST36 (Zusanli)"],
+    answer: 1,
+    exp: "2024 공식 정답 B! HT8 소부(Shaofu)는 심경의 형화혈(Ying-Spring)로 심화를 내려 흉통·심계·새끼손가락 통증뿐 아니라 소장/하초로 내려간 열(배뇨통, 외음부 소양증 pruritus of external genitalia)을 치료하는 특효혈입니다."
+  },
+  {
+    id: "P24-15",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #15",
+    cat: "Point & Needling",
+    q: "The extra point Luozhen (M-UE-24, on the dorsum of the hand between the 2nd and 3rd metacarpal bones) is primarily indicated for treating:",
+    ko: "손등 제2·3중수골 사이에 위치한 경외기혈 낙침(Luozhen)의 주치 증상은?",
+    options: ["Shoulder/hip dislocation", "Knee pain", "Acute neck pain (stiff neck)", "Lower back pain"],
+    answer: 2,
+    exp: "낙침(Luozhen, 落枕)은 이름 그대로 잠을 잘못 자서 목이 돌아가지 않는 급성 경항통(Neck pain / stiff neck)의 대표 특효 기혈입니다."
+  },
+  {
+    id: "P24-16",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #16",
+    cat: "Special Points",
+    q: "Lisa is a 20-year-old student complaining of insomnia and palpitations due to upcoming exams. Which of the following is a Luo-Connecting Point most suitable to treat her symptoms?",
+    ko: "시험을 앞두고 불면증과 두근거림을 호소하는 학생에게 가장 적합한 '낙혈(Luo-Connecting Point)'은?",
+    options: ["PC6 (Neiguan)", "LU7 (Lieque)", "HT7 (Shenmen)", "BL15 (Xinshu)"],
+    answer: 0,
+    exp: "함정 주의! HT7(신문)도 불면·심계를 치료하지만 HT7은 원혈/수혈입니다. 문제에서 'Luo-Connecting Point(낙혈)'를 물었으므로 심포경 낙혈인 PC6 내관(Neiguan)이 정답입니다!"
+  },
+  {
+    id: "P24-17",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #17",
+    cat: "Special Points",
+    q: "Which of the following acupuncture points is the best command point for treating all oral-facial disorders such as headache, toothache, and nasal congestion?",
+    ko: "두통, 치통, 코막힘 등 모든 구강·안면부 질환을 치료하는 대표 사총혈은?",
+    options: ["ST34 (Liangqiu)", "LI4 (Hegu)", "SI3 (Houxi)", "LU6 (Kongzui)"],
+    answer: 1,
+    exp: "사총혈 '면구합곡수(Face & mouth → LI4 Hegu)': 얼굴·입·치아·코의 모든 질환에는 LI4 합곡이 제1선택혈입니다."
+  },
+  {
+    id: "P24-18",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #18",
+    cat: "Special Points",
+    q: "Tom is a 32-year-old man complaining of acute diarrhea after eating at a buffet last night. Which pair of points is most appropriate for treating Tom?",
+    ko: "어젯밤 뷔페 식사 후 급성 설사를 호소하는 32세 남성에게 가장 적절한 배혈은?",
+    options: [
+      "ST37 (Shangjuxu) and ST25 (Tianshu)",
+      "SJ6 (Zhigou) and GB34 (Yanglingquan)",
+      "CV4 (Guanyuan) and SP6 (Sanyinjiao)",
+      "BL60 (Kunlun) and SI3 (Houxi)"
+    ],
+    answer: 0,
+    exp: "대장의 복모혈 ST25(천추) + 대장의 하합혈 ST37(상거허) = 합모배혈(Lower He-Sea + Front-Mu)로 급성 장염·설사 치료의 정석 조합입니다! (SJ6+GB34는 변비)"
+  },
+  {
+    id: "P24-19",
+    deck: "past_2024",
+    past: true,
+    freq: 1,
+    source: "2024 기출 #19",
+    cat: "Point & Needling",
+    q: "The best comfortable recumbent positions for needling a patient to prevent fainting are:",
+    ko: "훈침을 예방하고 안전하게 자침하기 좋은 환자 자세는?",
+    options: ["Prone", "Supine", "Lateral recumbent", "All of the above"],
+    answer: 3,
+    exp: "환자가 편안하게 누운 자세(앙와위 Supine, 복와위 Prone, 측와위 Lateral recumbent) 모두 자침 부위에 따라 가장 안전한 기본 체위입니다."
+  },
+  {
+    id: "P24-20",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #20",
+    cat: "Safety & CNT",
+    q: "All of the following acupuncture points should be avoided during pregnancy EXCEPT:",
+    ko: "다음 중 임신 중 금기혈이 아니어서 사용할 수 있는 혈자리는?",
+    options: ["LI4 (Hegu)", "BL61 (Pucan)", "SP6 (Sanyinjiao)", "BL31 (Shangliao)"],
+    answer: 1,
+    exp: "임신 금침혈: LI4(합곡), SP6(삼음교), BL60(곤륜), BL67(지음), GB21(견정), 천골부 팔료혈(BL31~34), 하복부. BL61(복삼, 발뒤꿈치 가쪽)은 임신 금기혈이 아닙니다!"
+  },
+  {
+    id: "P24-21",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #21 (⚠️ 구 족보 오답 교정!)",
+    cat: "Safety & CNT",
+    q: "Needling KI21 (Youmen) too deeply on the RIGHT side could potentially damage which major organ?",
+    ko: "우측 KI21(유문, 배꼽 위 6촌·정중선 옆 0.5촌)을 너무 깊게 자침할 경우 손상될 수 있는 주요 장기는?",
+    options: ["Kidney", "Liver", "Gallbladder", "Intestines"],
+    answer: 1,
+    exp: "⚠️ 일부 구 요약본에 LU라고 잘못 적혀 있으나 2024 공식 정답은 B: Liver(간)입니다! KI21(유문)은 상복부(배꼽 위 6촌, CV14 거궐 옆 0.5촌)에 위치해 우측 심자 시 바로 아래 있는 간(Liver)을 찌를 위험이 있습니다."
+  },
+  {
+    id: "P24-22",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #22",
+    cat: "Safety & CNT",
+    q: "When needling GB20 (Fengchi), is it okay to angle the needle towards the tip of the nose or opposite eye?",
+    ko: "GB20(풍지) 자침 시 코끝이나 반대쪽 눈(안구) 방향으로 침끝을 향하게 자침해도 되는가?",
+    options: [
+      "Yes, but only when the patient is standing.",
+      "Yes, 0.5–1.0 cun towards the nose/opposite eye, avoiding deep insertion due to closeness of the spinal cord/medulla.",
+      "No, because this direction goes straight into the spinal cord.",
+      "No, GB20 can only be needled upward toward the vertex."
+    ],
+    answer: 1,
+    exp: "GB20(풍지)의 표준 자침 방향은 코끝(tip of nose) 또는 반대쪽 눈(contralateral eyeball) 방향으로 0.5~1.0촌입니다. 단, 깊게 위·안쪽으로 찌르면 연수/척수(medulla/spinal cord) 손상 위험이 있으므로 심자를 피해야 합니다."
+  },
+  {
+    id: "P24-23",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #23",
+    cat: "Point & Needling",
+    q: "Regarding the direction of needling (Ying-Sui Bu-Xie): after arrival of Qi, pointing the needle tip AGAINST the meridian course performs which technique?",
+    ko: "영수보사(방향 보사)에서 득기 후 침끝을 경맥 유주 반대 방향(역경)으로 향하게 하는 기법은?",
+    options: ["Sedation (Reducing)", "Tonification (Reinforcing)", "Even Technique", "Moxibustion"],
+    answer: 0,
+    exp: "영수보사: 경맥 흐름을 따라가면(순경, With channel flow) 보법(Tonification), 경맥 흐름을 거스르면(역경, Against channel course) 사법(Sedation/Reducing)입니다."
+  },
+  {
+    id: "P24-24",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #24 (⚠️ 구 족보 오답 교정!)",
+    cat: "Safety & CNT",
+    q: "What is the proper depth to use a lancet/bleeding device when performing a prick-bleeding technique on a patient?",
+    ko: "자락출혈(점자출혈) 기구(Bleeding device/삼릉침)를 사용할 때 적절한 자입 깊이는?",
+    options: ["0.05–0.1 cun", "1–3 cun", "0.5–0.75 cun", "There is no specific depth"],
+    answer: 0,
+    exp: "⚠️ 2024 공식 정답 A (0.05–0.1 cun)! 구 복원본 중 0.5–0.75 cun에 체크된 오기가 있으니 절대 주의하세요. 점자출혈은 표피 정맥/정혈을 살짝 찌르는 0.05~0.1촌이 표준입니다."
+  },
+  {
+    id: "P24-25",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #25 (VUIM 공식 정답 기준)",
+    cat: "Western Med",
+    q: "While visiting the acupuncture clinic, a previously healthy patient had a brief episode of unconsciousness followed by severe drowsiness (first episode, general red flag for seizure disorder). According to the Phase II exam key, what level of consultation is indicated?",
+    ko: "이전에 건강하던 환자가 클리닉 방문 중 첫 일시적 의식소실 후 심한 졸림을 보였다(발작 질환 Red flag). 2024 기출 정답지 기준 의뢰 단계는?",
+    options: [
+      "911 referral",
+      "Emergency room referral",
+      "Semi-urgent consult",
+      "No referral required"
+    ],
+    answer: 2,
+    exp: "📌 시험 팁: 2024 VUIM Phase II 공식 Answer Key는 'C. Semi-urgent consult'입니다(발작이 멈추고 깨어난 첫 경련 의심 Red flag 분류 문제). 단, 현재 의식이 없고 호흡/맥박이 없거나 깨어나지 않는 응급 상황이면 기도·호흡·맥박 확인 후 즉시 911을 부릅니다."
+  },
+  {
+    id: "P24-26",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #26 (⚠️ 구 족보 오답 교정!)",
+    cat: "Western Med",
+    q: "A patient presents with ankle swelling after a long plane ride from China. Her left calf feels 'full' and looks 'a little red,' with 2+ pitting edema, calf tenderness to pressure, and slight red duskiness of the posterior calf. This is a red flag for:",
+    ko: "중국발 장거리 비행 후 발목 부종(좌측 2+ 함요부종)과 왼쪽 종아리 팽만감·압통·적색 피부 변화가 나타난 환자의 Red Flag 질환은?",
+    options: [
+      "Multiple sclerosis",
+      "Radial head fracture",
+      "Fracture of a vital structure",
+      "Deep vein thrombosis (DVT)"
+    ],
+    answer: 3,
+    exp: "⚠️ 2024 공식 정답 D! 장거리 비행(장시간 부동 자세) + 편측 종아리 부종·압통·열감·발적 = 심부정맥혈전증(DVT)의 교과서적 시나리오입니다. 절대 종아리 마사지나 침을 놓지 말고 즉시 의료 의뢰해야 합니다(폐색전증 위험)."
+  },
+  {
+    id: "P24-27",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #27",
+    cat: "Western Med",
+    q: "A 30-year-old man comes to the office with constipation and vague abdominal pain (2/10) one week after his girlfriend moved out. He expresses hopeless and helpless feelings with plans to hurt himself. This is a red flag for:",
+    ko: "이별 1주 후 변비·복통과 함께 절망감·무력감 및 자해 계획을 말하는 30세 남성의 Red Flag 상태는?",
+    options: [
+      "Depression (with suicidal ideation)",
+      "Bipolar disorder (Manic phase)",
+      "Psychosis",
+      "Dementia"
+    ],
+    answer: 0,
+    exp: "절망감(Hopeless/helpless) + 자해 계획(Plans to hurt himself) = 자살 위험을 동반한 우울증(Depression) Red Flag로 즉각적인 정신건강/응급 개입이 필요합니다."
+  },
+  {
+    id: "P24-28",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #28",
+    cat: "Western Med",
+    q: "Which of the following is NOT a standard anatomical site used to measure body temperature?",
+    ko: "다음 중 체온(Body temperature)을 측정하는 부위가 아닌 것은?",
+    options: ["Rectal", "Popliteal", "Axillary (Axilla)", "Forehead (Temporal)"],
+    answer: 1,
+    exp: "체온 측정 5대 부위: 구강(Oral), 직장(Rectal), 겨드랑이(Axillary), 귀/고막(Tympanic), 이마(Forehead/Temporal). 오금(Popliteal, 슬와)에서는 체온을 재지 않습니다."
+  },
+  {
+    id: "P24-29",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #29",
+    cat: "Western Med",
+    q: "Which of the following is NOT considered one of the four classic Vital Signs?",
+    ko: "다음 중 4대 활력징후(Vital Signs)에 속하지 않는 것은?",
+    options: ["Cognitive function", "Blood pressure", "Respiration rate", "Temperature"],
+    answer: 0,
+    exp: "4대 활력징후(Vital signs): 체온(Temperature), 맥박(Pulse/Heart rate), 호흡수(Respiration rate), 혈압(Blood pressure). 인지기능(Cognitive function)은 활력징후가 아닙니다."
+  },
+  {
+    id: "P24-30",
+    deck: "past_2024",
+    past: true,
+    freq: 2,
+    source: "2024 기출 #30",
+    cat: "Western Med",
+    q: "Why should a practitioner NEVER use their thumb to palpate a patient's radial artery pulse?",
+    ko: "환자의 요골동맥 맥박을 잴 때 시술자의 엄지손가락(Thumb)을 사용하면 안 되는 이유는?",
+    options: [
+      "Because it blocks the patient's blood flow",
+      "Because the practitioner's thumb has a strong pulse of its own",
+      "Because it has fewer sensory nerve fibers",
+      "Because it is wider than the radial styloid"
+    ],
+    answer: 1,
+    exp: "시술자 본인의 엄지손가락 동맥 박동(Pulse of its own)이 강해서 환자의 맥박과 혼동될 수 있기 때문입니다."
+  }
+];

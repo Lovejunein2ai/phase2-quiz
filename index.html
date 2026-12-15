@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Phase II Exam 기출 최우선 마스터 퀴즈</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-elev: #263349;
+      --bg-hover: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --fire: #f97316;
+      --fire-bg: rgba(249, 115, 22, 0.16);
+      --gold: #facc15;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --warn-bg: rgba(250, 204, 21, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elev: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --fire: #ea580c;
+      --fire-bg: rgba(234, 88, 12, 0.12);
+      --gold: #ca8a04;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --err: #dc2626;
+      --err-bg: rgba(220, 38, 38, 0.12);
+      --warn-bg: rgba(234, 179, 8, 0.14);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .app-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .brand h1 {
+      font-size: 1.3rem;
+      margin: 0;
+      font-weight: 800;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select, input[type="text"] {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--bg-hover); }
+    .btn.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+    .btn.primary:hover { filter: brightness(1.1); }
+    .btn.fire {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn.active-toggle {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 700px) {
+      .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mode-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .mode-tab:hover { color: var(--text); border-color: var(--accent); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.24), rgba(56, 189, 248, 0.12));
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .deck-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { color: var(--text); border-color: var(--accent); }
+    .pill.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+    .pill.priority.active {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      border-color: transparent;
+      color: #fff;
+    }
+    .cat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+    .cat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .cat-pill {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      height: 8px;
+      background: var(--bg-elev);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .badge-past { background: var(--fire-bg); color: var(--fire); border: 1px solid rgba(249, 115, 22, 0.4); }
+    .badge-freq { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-cat { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .badge-id { background: var(--bg-elev); color: var(--text-muted); }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .star-btn.starred {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: var(--warn-bg);
+    }
+
+    .q-counter {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+    .q-ko {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+    .opt-key {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--err);
+      color: #fff;
+      border-color: var(--err);
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border-left: 4px solid var(--ok);
+      animation: fadeIn 0.2s ease;
+    }
+    .exp-box.wrong-exp { border-left-color: var(--err); }
+    .exp-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+    .exp-body {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* List / Cram View */
+    .cram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+    }
+    .cram-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .cram-ans {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--ok-bg);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 700;
+    }
+    .cram-exp {
+      margin-top: 7px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .hidden-ans {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+    }
+    .hidden-ans:hover { filter: blur(3px); }
+
+    /* Cheat Sheet View */
+    .cheat-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .cheat-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    table.cheat-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.cheat-tbl th, table.cheat-tbl td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+    table.cheat-tbl th {
+      background: var(--bg-elev);
+      font-weight: 800;
+    }
+    .hl { color: var(--fire); font-weight: 800; }
+    .ok-txt { color: var(--ok); font-weight: 800; }
+
+    /* Empty / Result box */
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 10px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-badge">PHASE II MASTER</span>
+        <h1>Clinic Phase Exam II — 기출 최우선 퀴즈 앱</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn active-toggle" id="btnToggleKo" onclick="toggleKo()">🇰🇷 한글 해석 ON</button>
+        <button class="btn" id="btnShuffle" onclick="reshuffleCurrent()">🔀 문제 섞기</button>
+        <button class="btn" id="btnTheme" onclick="toggleTheme()">☀️ 라이트 모드</button>
+        <button class="btn" onclick="resetStats()">♻️ 기록 초기화</button>
+      </div>
+    </header>
+
+    <!-- Study Mode Tabs -->
+    <div class="mode-tabs">
+      <div class="mode-tab active" data-mode="quiz" onclick="switchMode('quiz')">🔥 기출 퀴즈 풀기</div>
+      <div class="mode-tab" data-mode="mock" onclick="startMockExam()">🎯 실전 모의고사 (30제)</div>
+      <div class="mode-tab" data-mode="cram" onclick="switchMode('cram')">📖 한눈에 암기 리스트</div>
+      <div class="mode-tab" data-mode="cheat" onclick="switchMode('cheat')">📊 핵심 특정혈·오답교정표</div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid" id="statsBar">
+      <div class="stat-box">
+        <div class="stat-label">현재 선택 문항</div>
+        <div class="stat-val" id="statCurrentPool">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">학습 완료 / 정답률</div>
+        <div class="stat-val" id="statAccuracy">0 / 0 (0%)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">❌ 오답 노트</div>
+        <div class="stat-val" id="statWrongs" style="color: var(--err);">0문항</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">⭐ 별표 북마크</div>
+        <div class="stat-val" id="statStars" style="color: var(--gold);">0문항</div>
+      </div>
+    </div>
+
+    <!-- Filter Panel (Quiz & Cram modes) -->
+    <div class="filter-panel" id="filterPanel">
+      <div class="deck-grid" id="deckPills"></div>
+      <div class="cat-row" id="catPills"></div>
+    </div>
+
+    <!-- QUIZ & MOCK VIEW -->
+    <div id="viewQuiz">
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+
+    <!-- CRAM LIST VIEW -->
+    <div id="viewCram" class="hidden">
+      <div class="cram-toolbar">
+        <input type="text" class="search-input" id="cramSearch" placeholder="🔍 검색 (예: Front-Mu, Yangming, DVT, BL62, pregnancy, KI21...)" oninput="renderCramList()" />
+        <button class="btn" id="btnHideAnswers" onclick="toggleCramBlur()">🙈 정답 가리기 (클릭해 확인)</button>
+      </div>
+      <div id="cramContainer"></div>
+    </div>
+
+    <!-- CHEAT SHEET VIEW -->
+    <div id="viewCheat" class="hidden">
+      <div class="cheat-section">
+        <h2>⚠️ 1. 구 학생 요약본 오답 교정 TOP 5 (2024 공식 정답지 기준 필독!)</h2>
+        <table class="cheat-tbl">
+          <thead>
+            <tr><th>기출 문제</th><th>구 족보 오기</th><th>✅ 공식 정답 & 핵심 근거</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>우측 <b>KI21 (유문)</b> 심자 시 손상 장기</td><td>Lung</td><td><span class="ok-txt">Liver (간)</span> — 배꼽 위 6촌·정중선 옆 0.5촌 상복부로 우측 심자 시 간 손상</td></tr>
+            <tr><td>자락/점자출혈 기구(<b>Bleeding device</b>) 깊이</td><td>0.5–0.75 cun</td><td><span class="ok-txt">0.05–0.1 cun</span> — 2024 공식 정답 A</td></tr>
+            <tr><td>장거리 비행 후 발목 부종 + 왼쪽 종아리 압통·발적</td><td>Dampness/정상</td><td><span class="ok-txt">Deep Vein Thrombosis (DVT)</span> — 마사지·자침 금지, 즉시 의뢰</td></tr>
+            <tr><td>심계·흉통·새끼손가락 경련 + <b>외음부 소양증/배뇨장애</b></td><td>HT7 / PC6</td><td><span class="ok-txt">HT8 (소부 Shaofu)</span> — 심경 형화혈, 하초/소장 열 및 음부 소양증 특효</td></tr>
+            <tr><td>만성 설사 + 치질 + <b>탈항(Prolapsed anus)</b> + 사지냉</td><td>(LI 보기 4개일 때)</td><td><span class="ok-txt">Large Intestine Collapse (대장허탈)</span> — 2024 공식 정답 B</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cheat-section">
+        <h2>🔥 2. 12경락 특정혈 마스터표 (원혈 · 낙혈 · 극혈 · 복모혈 · 배수혈)</h2>
+        <table class="cheat-tbl">
+          <thead>
+            <tr><th>경락</th><th>원혈 (Yuan)</th><th>낙혈 (Luo)</th><th>극혈 (Xi-Cleft)</th><th>복모혈 (Front-Mu)</th><th>배수혈 (Back-Shu)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>LU 폐</b></td><td>LU9 태연</td><td>LU7 열결</td><td>LU6 공최</td><td>LU1 중부</td><td>BL13 폐수</td></tr>
+            <tr><td><b>LI 대장</b></td><td>LI4 합곡</td><td class="hl">LI6 편력 ⭐</td><td>LI7 온류</td><td class="hl">ST25 천추 🔥</td><td>BL25 대장수</td></tr>
+            <tr><td><b>ST 위</b></td><td>ST42 충양</td><td class="hl">ST40 풍륭 ⭐</td><td>ST34 양구</td><td class="hl">CV12 중완 🔥</td><td>BL21 위수</td></tr>
+            <tr><td><b>SP 비</b></td><td class="hl">SP3 태백 ⭐</td><td>SP4 공손</td><td>SP8 지기</td><td>LR13 장문</td><td>BL20 비수</td></tr>
+            <tr><td><b>HT 심</b></td><td>HT7 신문</td><td>HT5 통리</td><td class="hl">HT6 음극 ⭐</td><td class="hl">CV14 거궐 ⭐</td><td>BL15 심수</td></tr>
+            <tr><td><b>SI 소장</b></td><td>SI4 완골</td><td>SI7 지정</td><td>SI6 양로</td><td>CV4 관원</td><td>BL27 소장수</td></tr>
+            <tr><td><b>BL 방광</b></td><td>BL64 경골</td><td>BL58 비양</td><td>BL63 금문</td><td class="hl">CV3 중극 ⭐</td><td>BL28 방광수</td></tr>
+            <tr><td><b>KI 신</b></td><td>KI3 태계</td><td>KI4 대종</td><td>KI5 수천</td><td>GB25 경문</td><td class="hl">BL23 신수 🔥</td></tr>
+            <tr><td><b>PC 심포</b></td><td>PC7 대릉</td><td class="hl">PC6 내관 🔥</td><td>PC4 극문</td><td>CV17 단중</td><td>BL14 궐음수</td></tr>
+            <tr><td><b>SJ 삼초</b></td><td>SJ4 양지</td><td>SJ5 외관</td><td>SJ7 회종</td><td class="hl">CV5 석문 ⭐</td><td>BL22 삼초수</td></tr>
+            <tr><td><b>GB 담</b></td><td>GB40 구허</td><td>GB37 광명</td><td class="hl">GB36 외구 ⭐</td><td class="hl">GB24 일월 ⭐</td><td>BL19 담수</td></tr>
+            <tr><td><b>LR 간</b></td><td>LR3 태충</td><td>LR5 여구</td><td>LR6 중도</td><td class="hl">LR14 기문 ⭐</td><td class="hl">BL18 간수 ⭐</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin:8px 0 0;">
+          • <b>기타 낙혈:</b> 임맥 <code>CV15 구미</code> · 독맥 <code>GV1 장강</code> · 비의 대락 <code>SP21 대포</code> &nbsp;|&nbsp;
+          <b>기경 4극혈:</b> 음교 <code>KI8 교신</code> · 양교 <code>BL59 부양</code> · 음유 <code>KI9 축빈</code> · 양유 <code>GB35 양교</code>
+        </p>
+      </div>
+
+      <div class="cheat-section">
+        <h2>⚡ 3. 팔맥교회혈 · 팔회혈 · 사총혈 · 육부하합혈 · 사해혈</h2>
+        <table class="cheat-tbl">
+          <thead>
+            <tr><th>분류</th><th>핵심 암기 내용 (기출 빈출 강조)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>팔맥교회혈 (8 Confluent)</b></td><td><code>SP4</code>(충맥)+<code>PC6</code>(음유)=심·흉·위 &nbsp;/&nbsp; <code>SI3</code>(독맥)+<span class="hl">BL62(양교맥 🔥4회)</span>=내안각·항·견·요배 &nbsp;/&nbsp; <span class="hl">GB41(대맥 ⭐)</span>+<span class="hl">SJ5(양유맥 ⭐)</span>=외안각·귀뒤·뺨·목·어깨 &nbsp;/&nbsp; <code>LU7</code>(임맥)+<code>KI6</code>(음교맥)=폐·인후·흉격</td></tr>
+            <tr><td><b>팔회혈 (8 Influential)</b></td><td>장회 <code>LR13</code> · 부회 <code>CV12</code> · 기회 <code>CV17</code> · <span class="hl">혈회 BL17 ⭐</span> · <span class="hl">근회 GB34 ⭐</span> · 맥회 <code>LU9</code> · 골회 <code>BL11</code> · 수회 <code>GB39</code></td></tr>
+            <tr><td><b>사총혈 (4 Command)</b></td><td>복부 <code>ST36</code> · 두항 <code>LU7</code> · <span class="hl">요배 BL40 ⭐</span> · <span class="hl">면구(구강·안면) LI4 ⭐</span></td></tr>
+            <tr><td><b>육부하합혈 (Lower He-Sea)</b></td><td>위 <code>ST36</code> · <span class="hl">대장 ST37 ⭐(급성설사 ST25와 배합)</span> · 소장 <code>ST39</code> · 담 <code>GB34</code> · 방광 <code>BL40</code> · <span class="hl">삼초 BL39(위양)</span></td></tr>
+            <tr><td><b>사해혈 (4 Seas)</b></td><td><span class="hl">혈해(Sea of Blood): BL11, ST37, ST39 ⭐</span> &nbsp;/&nbsp; 기해: <code>CV17, GV15, GV14, ST9</code> &nbsp;/&nbsp; 수해: <code>GV20, GV16</code> &nbsp;/&nbsp; 수곡지해: <code>ST30, ST36</code></td></tr>
+            <tr><td><b>오수혈 & 모자혈 함정</b></td><td>• 열 제거(Clear Heat) = <span class="hl">Ying-Spring (형혈)</span><br>• 양경 오행 순서 = <b>금(정)-수(형)-목(수)-화(경)-토(합)</b> → 대장 화혈 = <span class="hl">LI5(양계)</span>, 삼초(화) 모혈(목) = <span class="hl">SJ3(중저)</span>!<br>• 원락 주객법(Host-Guest): 먼저 병든 장부 <b>원혈(Yuan)</b> + 나중에 병든 표리 장부 <b>낙혈(Luo)</b> (폐→대장: <code>LU9 + LI6</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cheat-section">
+        <h2>🏥 4. 클리닉 규정 · 활력징후 · 안전 수칙 숫자 총정리</h2>
+        <table class="cheat-tbl">
+          <thead>
+            <tr><th>항목</th><th>기출 정답 수치 / 원칙</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>클리닉 환자 수 / 출결</b></td><td>• 1 시프트 최대 치료 환자 수: <span class="hl">3명 (Max 3 patients)</span><br>• 보강 신청서(Make-up shift form): 최소 <span class="hl">1주일 전 (1 Week)</span> 제출<br>• 쿼터당 시프트별 허용 유고결석: <span class="hl">1회</span> / 지각 결석 기준: <span class="hl">35분(30분 초과)</span><br>• 주호소(CC) 구성요소: <b>증상(Symptom) + 기간(Duration)</b> / 상세 현병력: <b>HPI</b><br>• 옵저버 금지 행위: 침·진단·<b>식이 조언(Dietary advice)</b> / 추가 처치 필요 시: <b>반드시 Supervisor에게 먼저 문의</b></td></tr>
+            <tr><td><b>혈압 & 활력징후</b></td><td>• 4대 Vital Signs: 체온, 맥박(60–100 bpm; 운동선수 서맥 정상), 호흡(12–20), 혈압 (<b>아닌 것: Cognitive function</b>)<br>• 체온 측정 부위 아닌 것: <span class="hl">Popliteal (슬와/오금)</span> / 엄지로 맥 안 재는 이유: <b>시술자 엄지 자체 맥박 때문</b><br>• Stage 2 고혈압: <span class="hl">≥140 OR ≥90 mmHg</span> / <b>BP > 180/95</b>: 시술 진행 금지 → Supervisor 보고</td></tr>
+            <tr><td><b>침구 안전 & 임신</b></td><td>• 감염 예방 1순위: <span class="hl">손 씻기 (Wash hands)</span> / 잠복기 최장 간염: <b>HBV</b> / 만성화·간경변 최다: <b>HCV</b><br>• Clean Field 위 금지: <b>Sharps container</b> / 떨어진 침: <b>장갑 + Forceps/Hemostat</b> / 사용한 침 같은 환자 다른 혈 재자입 금지<br>• 임신 사용 가능(기출 정답): <span class="ok-txt">BL61 (복삼)</span>, <span class="ok-txt">PC6 (내관)</span> / 태위부정 뜸: <code>BL67</code> / 뜸 금기 안면혈: <code>LI20, ST2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Question Banks (Offline & Web compatible with cache-busting!) -->
+  <script src="q_past_2025_2026.js?v=20261212_01"></script>
+  <script src="q_past_2024.js?v=20261212_01"></script>
+  <script src="q_past_2023_27q.js?v=20261212_01"></script>
+  <script src="q_past_co450.js?v=20261212_01"></script>
+  <script src="q_guideline.js?v=20261212_01"></script>
+
+  <script>
+    const DECKS = [
+      { key: "all_past", label: "🔥 전체 기출 최우선", priority: true },
+      { key: "high_freq", label: "🚨 다빈도·오답주의 핵심", priority: true },
+      { key: "past_2025_2026", label: "1️⃣ 최신 기출 (2025~2026)" },
+      { key: "past_2024", label: "2️⃣ 2024 실전 원문 (30제)" },
+      { key: "past_2023_27q", label: "3️⃣ 2023 기출 & 27문항" },
+      { key: "past_co450", label: "4️⃣ CO450 클리닉·CNT 기출" },
+      { key: "guideline", label: "📘 가이드라인 예상 (23혈/특정혈)" },
+      { key: "all", label: "📚 전체 통합" },
+      { key: "wrongs", label: "❌ 오답 노트" },
+      { key: "stars", label: "⭐ 별표 북마크" }
+    ];
+
+    const CATEGORIES = [
+      { key: "ALL", label: "전체 과목" },
+      { key: "Special Points", label: "특정혈" },
+      { key: "Zang-Fu", label: "장부변증·오행" },
+      { key: "Diagnosis", label: "진단·육경·위기영혈" },
+      { key: "Point & Needling", label: "경혈·자침기법" },
+      { key: "Safety & CNT", label: "안전·사고·CNT" },
+      { key: "Western Med", label: "양방·Vitals·Red Flags" },
+      { key: "Clinic & Law", label: "클리닉 규정·HIPAA" }
+    ];
+
+    const CAT_KO = {
+      "Special Points": "특정혈",
+      "Zang-Fu": "장부변증·오행",
+      "Diagnosis": "진단·팔강·육경·위기영혈",
+      "Point & Needling": "경혈·자침수기",
+      "Safety & CNT": "침구안전·CNT·감염",
+      "Western Med": "양방·활력징후·Red Flags",
+      "Clinic & Law": "클리닉 규정·HIPAA·BBP"
+    };
+
+    const STORAGE_KEY = "phase2_exam_master_v1";
+
+    // Combine all banks in strict Past-Exam-First priority order
+    const ALL_QUESTIONS = [
+      ...(window.PHASE2_BANKS.past_2025_2026 || []),
+      ...(window.PHASE2_BANKS.past_2024 || []),
+      ...(window.PHASE2_BANKS.past_2023_27q || []),
+      ...(window.PHASE2_BANKS.past_co450 || []),
+      ...(window.PHASE2_BANKS.guideline || [])
+    ];
+
+    let state = loadState();
+    let currentMode = "quiz"; // quiz | mock | cram | cheat
+    let currentDeck = "all_past";
+    let currentCat = "ALL";
+    let activeQueue = [];
+    let currentIndex = 0;
+    let answeredMap = {}; // session answers for current run: { qid: chosenOriginalIdx }
+    let optionOrderMap = {}; // { qid: [origIdx0, origIdx1, ...] }
+    let isMockMode = false;
+    let cramBlurred = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            solved: parsed.solved || {},   // { id: true/false (last result) }
+            wrongs: parsed.wrongs || {},   // { id: count }
+            stars: parsed.stars || {},     // { id: true }
+            showKo: parsed.showKo !== undefined ? parsed.showKo : true,
+            lightMode: !!parsed.lightMode
+          };
+        }
+      } catch (e) {}
+      return { solved: {}, wrongs: {}, stars: {}, showKo: true, lightMode: false };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyThemeAndToggles() {
+      document.body.classList.toggle("light", state.lightMode);
+      document.getElementById("btnTheme").textContent = state.lightMode ? "🌙 다크 모드" : "☀️ 라이트 모드";
+      const koBtn = document.getElementById("btnToggleKo");
+      koBtn.textContent = state.showKo ? "🇰🇷 한글 해석 ON" : "🇺🇸 영어 원문만";
+      koBtn.classList.toggle("active-toggle", state.showKo);
+    }
+
+    function toggleTheme() {
+      state.lightMode = !state.lightMode;
+      saveState();
+      applyThemeAndToggles();
+    }
+
+    function toggleKo() {
+      state.showKo = !state.showKo;
+      saveState();
+      applyThemeAndToggles();
+      if (currentMode === "quiz" || currentMode === "mock") renderQuizCard();
+      if (currentMode === "cram") renderCramList();
+    }
+
+    function resetStats() {
+      if (!confirm("풀이 기록과 오답 노트를 초기화할까요? (별표 북마크는 유지됩니다)")) return;
+      state.solved = {};
+      state.wrongs = {};
+      saveState();
+      answeredMap = {};
+      rebuildQueue(false);
+    }
+
+    function getFilteredQuestions(deckKey = currentDeck, catKey = currentCat) {
+      let pool = ALL_QUESTIONS;
+      if (deckKey === "all_past") {
+        pool = pool.filter(q => q.past);
+      } else if (deckKey === "high_freq") {
+        pool = pool.filter(q => q.past && ((q.freq && q.freq >= 2) || (q.source && q.source.includes("⚠️"))));
+      } else if (deckKey === "wrongs") {
+        pool = pool.filter(q => state.wrongs[q.id]);
+      } else if (deckKey === "stars") {
+        pool = pool.filter(q => state.stars[q.id]);
+      } else if (deckKey !== "all") {
+        pool = pool.filter(q => q.deck === deckKey);
+      }
+      if (catKey !== "ALL") {
+        pool = pool.filter(q => q.cat === catKey);
+      }
+      return pool;
+    }
+
+    function shouldLockOptionOrder(q) {
+      return q.options.some(opt =>
+        /all of the above|none of the above|both [a-d] and [a-d]|b\s*&\s*c/i.test(opt)
+      );
+    }
+
+    function buildOptionOrder(q, shuffleOpts = false) {
+      const idxs = q.options.map((_, i) => i);
+      if (!shuffleOpts || shouldLockOptionOrder(q)) return idxs;
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      return idxs;
+    }
+
+    function renderFilters() {
+      const deckEl = document.getElementById("deckPills");
+      deckEl.innerHTML = DECKS.map(d => {
+        const cnt = getFilteredQuestions(d.key, "ALL").length;
+        const cls = ["pill", d.priority ? "priority" : "", currentDeck === d.key && !isMockMode ? "active" : ""].join(" ");
+        return `<button class="${cls}" onclick="selectDeck('${d.key}')">${d.label} (${cnt})</button>`;
+      }).join("");
+
+      const catEl = document.getElementById("catPills");
+      catEl.innerHTML = `<span class="cat-label">과목 필터:</span>` + CATEGORIES.map(c => {
+        const cnt = getFilteredQuestions(currentDeck, c.key).length;
+        const cls = ["cat-pill", currentCat === c.key ? "active" : ""].join(" ");
+        return `<button class="${cls}" onclick="selectCat('${c.key}')">${c.label} (${cnt})</button>`;
+      }).join("");
+    }
+
+    function updateStatsBar() {
+      document.getElementById("statCurrentPool").textContent = `${activeQueue.length}문항`;
+      const solvedIds = Object.keys(state.solved);
+      const rightCnt = solvedIds.filter(id => state.solved[id] === true).length;
+      const pct = solvedIds.length ? Math.round((rightCnt / solvedIds.length) * 100) : 0;
+      document.getElementById("statAccuracy").textContent = `${solvedIds.length} / ${ALL_QUESTIONS.length} (${pct}%)`;
+      document.getElementById("statWrongs").textContent = `${Object.keys(state.wrongs).length}문항`;
+      document.getElementById("statStars").textContent = `${Object.keys(state.stars).length}문항`;
+    }
+
+    function selectDeck(deckKey) {
+      isMockMode = false;
+      currentDeck = deckKey;
+      if (currentMode === "mock" || currentMode === "cheat") {
+        switchMode("quiz", false);
+      }
+      rebuildQueue(false);
+    }
+
+    function selectCat(catKey) {
+      isMockMode = false;
+      currentCat = catKey;
+      rebuildQueue(false);
+    }
+
+    function rebuildQueue(shuffleQuestions = false) {
+      let pool = [...getFilteredQuestions(currentDeck, currentCat)];
+      if (shuffleQuestions) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+      activeQueue = pool;
+      currentIndex = 0;
+      answeredMap = {};
+      optionOrderMap = {};
+      activeQueue.forEach(q => {
+        optionOrderMap[q.id] = buildOptionOrder(q, shuffleQuestions);
+      });
+      renderFilters();
+      updateStatsBar();
+      if (currentMode === "cram") {
+        renderCramList();
+      } else {
+        renderQuizCard();
+      }
+    }
+
+    function reshuffleCurrent() {
+      if (currentMode === "cheat") switchMode("quiz", false);
+      if (isMockMode) {
+        startMockExam();
+        return;
+      }
+      rebuildQueue(true);
+    }
+
+    function startMockExam() {
+      isMockMode = true;
+      currentMode = "mock";
+      updateModeTabs();
+      document.getElementById("filterPanel").classList.add("hidden");
+      document.getElementById("viewQuiz").classList.remove("hidden");
+      document.getElementById("viewCram").classList.add("hidden");
+      document.getElementById("viewCheat").classList.add("hidden");
+
+      // Prioritize real past exam questions just like the actual 30-question Phase II exam!
+      const pastPool = [...ALL_QUESTIONS.filter(q => q.past)];
+      for (let i = pastPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pastPool[i], pastPool[j]] = [pastPool[j], pastPool[i]];
+      }
+      activeQueue = pastPool.slice(0, 30);
+      currentIndex = 0;
+      answeredMap = {};
+      optionOrderMap = {};
+      activeQueue.forEach(q => {
+        optionOrderMap[q.id] = buildOptionOrder(q, true);
+      });
+      updateStatsBar();
+      renderQuizCard();
+    }
+
+    function switchMode(mode, rebuild = true) {
+      currentMode = mode;
+      if (mode !== "mock") isMockMode = false;
+      updateModeTabs();
+
+      document.getElementById("filterPanel").classList.toggle("hidden", mode === "cheat" || mode === "mock");
+      document.getElementById("viewQuiz").classList.toggle("hidden", mode !== "quiz" && mode !== "mock");
+      document.getElementById("viewCram").classList.toggle("hidden", mode !== "cram");
+      document.getElementById("viewCheat").classList.toggle("hidden", mode !== "cheat");
+
+      if (rebuild && (mode === "quiz" || mode === "cram")) {
+        rebuildQueue(false);
+      }
+    }
+
+    function updateModeTabs() {
+      document.querySelectorAll(".mode-tab").forEach(el => {
+        el.classList.toggle("active", el.dataset.mode === currentMode);
+      });
+    }
+
+    function toggleStar(qid) {
+      if (state.stars[qid]) delete state.stars[qid];
+      else state.stars[qid] = true;
+      saveState();
+      renderFilters();
+      updateStatsBar();
+      if (currentMode === "quiz" || currentMode === "mock") renderQuizCard();
+      if (currentMode === "cram") renderCramList();
+    }
+
+    function renderQuizCard() {
+      const container = document.getElementById("quizContainer");
+      const progressBar = document.getElementById("progressBar");
+
+      if (!activeQueue.length) {
+        progressBar.style.width = "0%";
+        container.innerHTML = `
+          <div class="result-card">
+            <h3>선택한 조건에 해당하는 문항이 없습니다 🎉</h3>
+            <p style="color:var(--text-muted);">오답 노트가 비어 있거나 해당 과목에 문항이 없습니다. 전체 기출 덱으로 돌아가 학습을 이어가세요!</p>
+            <button class="btn fire" onclick="selectDeck('all_past'); selectCat('ALL');">🔥 전체 기출문제로 이동</button>
+          </div>`;
+        return;
+      }
+
+      if (currentIndex >= activeQueue.length) {
+        // Summary screen
+        progressBar.style.width = "100%";
+        const total = activeQueue.length;
+        let correctCnt = 0;
+        activeQueue.forEach(q => {
+          if (answeredMap[q.id] === q.answer) correctCnt++;
+        });
+        const pct = Math.round((correctCnt / total) * 100);
+        const passMsg = pct >= 80
+          ? "✅ 합격 안정권입니다! 틀린 문제만 오답 노트에서 한 번 더 복습하세요."
+          : "💪 틀린 문제들이 자동으로 오답 노트에 저장되었습니다! 오답 노트를 바로 복습해 보세요.";
+        container.innerHTML = `
+          <div class="result-card">
+            <div class="badge badge-past" style="display:inline-block; margin-bottom:8px;">${isMockMode ? "🎯 실전 모의고사 30제 결과" : "🏁 세트 완료 리포트"}</div>
+            <div class="score-big">${correctCnt} / ${total} (${pct}%)</div>
+            <p style="margin-bottom:20px;">${passMsg}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+              <button class="btn primary" onclick="currentIndex=0; answeredMap={}; renderQuizCard();">🔄 이 세트 다시 풀기</button>
+              <button class="btn fire" onclick="isMockMode=false; switchMode('quiz', false); selectDeck('wrongs');">❌ 오답 노트 복습하기 (${Object.keys(state.wrongs).length})</button>
+              <button class="btn" onclick="startMockExam()">🎯 새 30제 모의고사</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const q = activeQueue[currentIndex];
+      const pct = Math.round(((currentIndex) / activeQueue.length) * 100);
+      progressBar.style.width = `${pct}%`;
+
+      const chosenOrig = answeredMap[q.id];
+      const isAnswered = chosenOrig !== undefined;
+      const order = optionOrderMap[q.id] || q.options.map((_, i) => i);
+      const isStarred = !!state.stars[q.id];
+      const letters = ["A", "B", "C", "D", "E"];
+
+      const optionsHtml = order.map((origIdx, dispIdx) => {
+        let cls = "opt-btn";
+        if (isAnswered) {
+          if (origIdx === q.answer) cls += " correct";
+          else if (origIdx === chosenOrig) cls += " wrong";
+        }
+        return `
+          <button class="${cls}" ${isAnswered ? "disabled" : ""} onclick="pickAnswer('${q.id}', ${origIdx})">
+            <span class="opt-key">${dispIdx + 1}</span>
+            <span><b>${letters[dispIdx]}.</b> ${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+      }).join("");
+
+      let expHtml = "";
+      if (isAnswered) {
+        const isCorrect = chosenOrig === q.answer;
+        const ansDispIdx = order.indexOf(q.answer);
+        expHtml = `
+          <div class="exp-box ${isCorrect ? "" : "wrong-exp"}">
+            <div class="exp-title" style="color:${isCorrect ? "var(--ok)" : "var(--err)"};">
+              ${isCorrect ? "✅ 정답입니다!" : `❌ 오답입니다 — 정답: ${letters[ansDispIdx]}. ${escapeHtml(q.options[q.answer])}`}
+            </div>
+            <div class="exp-body">${escapeHtml(q.exp)}</div>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="quiz-card">
+          <div class="q-meta">
+            <div class="badges">
+              <span class="badge ${q.past ? "badge-past" : "badge-cat"}">${q.past ? "🔥 " : "📘 "}${escapeHtml(q.source)}</span>
+              ${q.freq && q.freq >= 2 ? `<span class="badge badge-freq">⚡ ${q.freq}회 이상 빈출</span>` : ""}
+              <span class="badge badge-cat">${CAT_KO[q.cat] || q.cat}</span>
+              <span class="badge badge-id">${q.id}</span>
+            </div>
+            <button class="star-btn ${isStarred ? "starred" : ""}" onclick="toggleStar('${q.id}')">
+              ${isStarred ? "⭐ 별표됨" : "☆ 별표"}
+            </button>
+          </div>
+
+          <div class="q-counter">
+            ${isMockMode ? "🎯 실전 모의고사" : "문제"} <b>${currentIndex + 1}</b> / ${activeQueue.length}
+            ${state.wrongs[q.id] ? `<span style="color:var(--err); margin-left:8px;">(오답 기록 ${state.wrongs[q.id]}회)</span>` : ""}
+          </div>
+          <p class="q-text">${escapeHtml(q.q)}</p>
+          ${state.showKo && q.ko ? `<div class="q-ko">🇰🇷 ${escapeHtml(q.ko)}</div>` : ""}
+
+          <div class="options-list">${optionsHtml}</div>
+          ${expHtml}
+
+          <div class="nav-row">
+            <div style="display:flex; gap:8px;">
+              <button class="btn" ${currentIndex === 0 ? "disabled" : ""} onclick="prevQ()">← 이전</button>
+              ${!isAnswered ? `<button class="btn" onclick="revealAnswer('${q.id}')">💡 정답 바로 보기</button>` : ""}
+            </div>
+            <span class="kbd-hint">단축키: [1~4] 선택 · [Enter/→] 다음 · [S] 별표</span>
+            <button class="btn primary" onclick="nextQ()">
+              ${currentIndex + 1 === activeQueue.length ? "결과 보기 🏁" : "다음 문제 →"}
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function pickAnswer(qid, origIdx) {
+      if (answeredMap[qid] !== undefined) return;
+      const q = activeQueue[currentIndex];
+      answeredMap[qid] = origIdx;
+      const isCorrect = origIdx === q.answer;
+      state.solved[qid] = isCorrect;
+
+      if (!isCorrect) {
+        state.wrongs[qid] = (state.wrongs[qid] || 0) + 1;
+      } else if (currentDeck === "wrongs" && state.wrongs[qid]) {
+        // Remove from wrong note once mastered in Wrong-Note mode!
+        delete state.wrongs[qid];
+      }
+      saveState();
+      renderFilters();
+      updateStatsBar();
+      renderQuizCard();
+    }
+
+    function revealAnswer(qid) {
+      const q = activeQueue[currentIndex];
+      answeredMap[qid] = -1; // revealed without guessing
+      renderQuizCard();
+    }
+
+    function nextQ() {
+      if (currentIndex < activeQueue.length) {
+        currentIndex++;
+        renderQuizCard();
+      }
+    }
+
+    function prevQ() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuizCard();
+      }
+    }
+
+    function toggleCramBlur() {
+      cramBlurred = !cramBlurred;
+      const btn = document.getElementById("btnHideAnswers");
+      btn.textContent = cramBlurred ? "👀 정답 모두 표시" : "🙈 정답 가리기 (클릭해 확인)";
+      btn.classList.toggle("active-toggle", cramBlurred);
+      renderCramList();
+    }
+
+    function renderCramList() {
+      const kw = (document.getElementById("cramSearch").value || "").trim().toLowerCase();
+      let list = activeQueue;
+      if (kw) {
+        list = list.filter(q =>
+          q.q.toLowerCase().includes(kw) ||
+          (q.ko && q.ko.toLowerCase().includes(kw)) ||
+          q.exp.toLowerCase().includes(kw) ||
+          q.source.toLowerCase().includes(kw) ||
+          q.options.some(o => o.toLowerCase().includes(kw))
+        );
+      }
+      const container = document.getElementById("cramContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="result-card"><p>검색 결과가 없습니다.</p></div>`;
+        return;
+      }
+      container.innerHTML = list.map((q, idx) => {
+        const isStarred = !!state.stars[q.id];
+        return `
+          <div class="cram-item">
+            <div class="q-meta" style="margin-bottom:8px;">
+              <div class="badges">
+                <span class="badge ${q.past ? "badge-past" : "badge-cat"}">#${idx + 1} · ${escapeHtml(q.source)}</span>
+                ${q.freq && q.freq >= 2 ? `<span class="badge badge-freq">⚡ ${q.freq}회 빈출</span>` : ""}
+                <span class="badge badge-cat">${CAT_KO[q.cat] || q.cat}</span>
+              </div>
+              <button class="star-btn ${isStarred ? "starred" : ""}" onclick="toggleStar('${q.id}')">${isStarred ? "⭐" : "☆"}</button>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; margin-bottom:4px;">${escapeHtml(q.q)}</div>
+            ${state.showKo && q.ko ? `<div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:6px;">🇰🇷 ${escapeHtml(q.ko)}</div>` : ""}
+            <div class="${cramBlurred ? "hidden-ans" : ""}" onclick="this.classList.remove('hidden-ans')">
+              <div class="cram-ans">✅ 정답: ${escapeHtml(q.options[q.answer])}</div>
+              <div class="cram-exp">💡 ${escapeHtml(q.exp)}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (currentMode !== "quiz" && currentMode !== "mock") return;
+      if (!activeQueue.length || currentIndex >= activeQueue.length) return;
+
+      const q = activeQueue[currentIndex];
+      const order = optionOrderMap[q.id] || q.options.map((_, i) => i);
+
+      if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx < order.length && answeredMap[q.id] === undefined) {
+          e.preventDefault();
+          pickAnswer(q.id, order[idx]);
+        }
+      } else if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+        if (answeredMap[q.id] !== undefined || e.key === "ArrowRight") {
+          e.preventDefault();
+          nextQ();
+        }
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQ();
+      } else if (e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        toggleStar(q.id);
+      }
+    });
+
+    // Boot
+    applyThemeAndToggles();
+    rebuildQueue(false);
+  </script>
+</body>
+</html>
