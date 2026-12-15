@@ -727,6 +727,14 @@
         tip: "양정금(陽井金): 금-수-목-화-토!"
       },
       {
+        id: "rule_well_ind",
+        prompt: "오수혈 중 정신·신지 질환, 심하만, 의식 소실(Mental illness, fullness below heart)에는?",
+        sub: "Five Transporting Points",
+        answer: "Jing-Well (정혈)",
+        options: shuffle(["Jing-Well (정혈)", "Ying-Spring (형혈)", "Shu-Stream (수혈)", "He-Sea (합혈)"]),
+        tip: "정주심하만(Jing-Well) = 신지·정신 질환, 심하 비만, 구급!"
+      },
+      {
         id: "rule_ying_ind",
         prompt: "오수혈 중 열병 / 신열(Febrile, Body heat)을 치료하는 혈은?",
         sub: "Five Transporting Points",

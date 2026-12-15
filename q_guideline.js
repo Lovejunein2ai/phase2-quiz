@@ -423,5 +423,95 @@ window.PHASE2_BANKS.guideline = [
     ],
     answer: 0,
     exp: "간은 목(Wood)! 수생목이므로 모혈은 합수혈인 LR8 곡천(Ququan, 간음·간혈 보충), 목생화이므로 자혈은 형화혈인 LR2 행간(Xingjian, 간화·간양 사법)입니다!"
+  },
+  {
+    id: "GD-25",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "오수혈 적응증 (Five Transporting Points)",
+    cat: "Special Points",
+    q: "According to the Five Transporting Points chart (Nan Jing 68), which Shu point is specifically indicated for mental illness, fullness below the heart, and acute loss of consciousness?",
+    ko: "오수혈 주치증(Five Transporting Points) 중 정신·신지 질환(mental illness), 심하만(fullness below the heart), 의식 소실 등 구급에 쓰는 혈은?",
+    options: [
+      "Jing-Well (정혈)",
+      "Ying-Spring (형혈)",
+      "Shu-Stream (수혈)",
+      "He-Sea (합혈)"
+    ],
+    answer: 0,
+    exp: "정주심하만(井主心下滿): Jing-Well(정혈)은 신지/정신 질환(mental illness), 심하 비만, 졸도·중풍 등 응급 상황(사혈)에 가장 먼저 사용합니다!"
+  },
+  {
+    id: "GD-26",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "오수혈 적응증 (Five Transporting Points)",
+    cat: "Special Points",
+    q: "According to the Five Transporting Points chart, which Shu point is indicated for febrile diseases and clearing heat from the body/channel?",
+    ko: "오수혈 주치증 중 열병(Febrile diseases)과 전신·경락의 열(Heat)을 내리는 데 쓰는 혈은?",
+    options: [
+      "Jing-Well (정혈)",
+      "Ying-Spring (형혈)",
+      "Shu-Stream (수혈)",
+      "Jing-River (경혈)"
+    ],
+    answer: 1,
+    exp: "형주신열(滎主身熱): Ying-Spring(형혈)은 열병(Febrile)과 열증 제거의 핵심 혈입니다! (예: LR2 간화, ST44 위화, HT8/PC8 심화)"
+  },
+  {
+    id: "GD-27",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "오수혈 적응증 (Five Transporting Points)",
+    cat: "Special Points",
+    q: "According to the Five Transporting Points chart, which Shu point is indicated for Bi syndrome (Wind-Damp), heaviness of the body, and painful joints?",
+    ko: "오수혈 주치증 중 비증(Bi, Wind, Damp), 몸이 무거움(heaviness), 관절통(joint pain)을 치료하는 혈은?",
+    options: [
+      "Jing-Well (정혈)",
+      "Ying-Spring (형혈)",
+      "Shu-Stream (수혈)",
+      "He-Sea (합혈)"
+    ],
+    answer: 2,
+    exp: "수주체중절통(輸主體重節痛): Shu-Stream(수혈)은 풍습 비증(Bi, Wind, Damp), 전신 무거움, 관절통에 특효입니다!"
+  },
+  {
+    id: "GD-28",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "오수혈 적응증 (Five Transporting Points)",
+    cat: "Special Points",
+    q: "According to the Five Transporting Points chart, which Shu point is indicated for asthma, cough, and alternating hot/cold sensations (chills & fever)?",
+    ko: "오수혈 주치증 중 천식(Asthma), 기침(Cough), 한열(Hot/Cold) 증상을 치료하는 혈은?",
+    options: [
+      "Ying-Spring (형혈)",
+      "Shu-Stream (수혈)",
+      "Jing-River (경혈)",
+      "He-Sea (합혈)"
+    ],
+    answer: 2,
+    exp: "경주천해한열(經主喘欬寒熱): Jing-River(경혈)은 기침·천식(Asthma, cough), 한열 왕래, 인후·목소리 질환에 사용합니다!"
+  },
+  {
+    id: "GD-29",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "오수혈 적응증 (Five Transporting Points)",
+    cat: "Special Points",
+    q: "According to the Five Transporting Points chart, which Shu point is indicated for Fu-organ disorders (Stomach, Intestines), rebellious Qi, and diarrhea?",
+    ko: "오수혈 주치증 중 육부 질환(Fu organs), 위·장(Stomach, Intestines) 질환, 역기(rebellious Qi) 및 설사에 쓰는 혈은?",
+    options: [
+      "Jing-Well (정혈)",
+      "Shu-Stream (수혈)",
+      "Jing-River (경혈)",
+      "He-Sea (합혈)"
+    ],
+    answer: 3,
+    exp: "합주역기이설(合主逆氣而泄): He-Sea(합혈)는 육부(Fu organs)·위장·대소장 질환, 구토(역기), 설사를 다스립니다!"
   }
 ];
