@@ -856,6 +856,25 @@
           </tbody>
         </table>
       </div>
+
+      <div class="cheat-section">
+        <h2>📋 5. VUIM Phase Exam 2 공식 출제 분포 & Practical 실기 25혈</h2>
+        <table class="cheat-tbl">
+          <thead>
+            <tr><th>시험 영역</th><th>비중</th><th>핵심 범위</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Written — TCM Diagnosis (EAM310/312)</b></td><td><span class="hl">30%</span></td><td>사진(망·문·문·절), 장부변증, 기혈진액, 팔강, 육경, 위기영혈, 오행, 12경맥, 기경팔맥</td></tr>
+            <tr><td><b>Written — Point Functions (AC330/340)</b></td><td><span class="hl">30%</span></td><td>오수혈, 오행혈, 원혈, 낙혈, 극혈, 팔맥교회혈, 배수혈, 복모혈, 팔회혈, 교회혈, 주치·효능</td></tr>
+            <tr><td><b>Written — Clinical Tech (AC410)</b></td><td>10%</td><td>자세·드레이핑·Touch consent, 침 선택·각도·깊이, 보사 수기법, 발침/폐기, CNT, 응급처치</td></tr>
+            <tr><td><b>Written — Red Flags / WM550</b></td><td>10%</td><td>긴급 의뢰, 위험요인, 응급 문서화(시간/내용), 응급 대응계획, 법적 책임</td></tr>
+            <tr><td><b>Written — Physical Assessment (WM450)</b></td><td>10%</td><td>병력청취, SOAP 차트, 활력징후(Vital signs), 이학적 평가</td></tr>
+            <tr><td><b>Written — Internship Policies (CO450)</b></td><td>10%</td><td>클리닉 출결·규정, 워크북 슈퍼바이저 서명, 옵저버 역할</td></tr>
+            <tr><td><b>Practical — CNT Protocol</b></td><td><span class="hl">50%</span></td><td>Travel kit → Clean field → 취혈 → 자가 자침/발침 → 정리/폐기</td></tr>
+            <tr><td><b>Practical — 2 Point Locations &amp; Needling</b></td><td><span class="hl">50%</span></td><td><b>지정 25혈:</b> <code>K3, K6, K7, K10</code> · <code>LV3, LV4, LV5, LV6, LV8</code> · <code>SP3, SP4, SP6, SP9, SP10</code> · <code>ST34, ST36, ST40, ST44</code> · <code>GB34, GB36, GB40, GB41</code> · <code>BL60, BL62, BL63</code><br>👉 상단 <b>🎮 오수혈·원혈 암기 게임 → 📍 실기 25혈 위치·자침</b>에서 바로 연습 가능!</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- POINT MEMORY GAME VIEW -->
@@ -867,13 +886,15 @@
   <script src="q_past_2024.js?v=20261212_01"></script>
   <script src="q_past_2023_27q.js?v=20261212_01"></script>
   <script src="q_past_co450.js?v=20261212_01"></script>
-  <script src="q_guideline.js?v=20261215_03"></script>
-  <script src="point_game.js?v=20261215_03"></script>
+  <script src="q_guideline.js?v=20261215_04"></script>
+  <script src="q_vuim_set1.js?v=20261215_04"></script>
+  <script src="point_game.js?v=20261215_04"></script>
 
   <script>
     const DECKS = [
       { key: "all_past", label: "🔥 전체 기출 최우선", priority: true },
       { key: "high_freq", label: "🚨 다빈도·오답주의 핵심", priority: true },
+      { key: "vuim_set1", label: "📝 VUIM Practice Set 1 (64제)", priority: true },
       { key: "past_2025_2026", label: "1️⃣ 최신 기출 (2025~2026)" },
       { key: "past_2024", label: "2️⃣ 2024 실전 원문 (30제)" },
       { key: "past_2023_27q", label: "3️⃣ 2023 기출 & 27문항" },
@@ -913,6 +934,7 @@
       ...(window.PHASE2_BANKS.past_2024 || []),
       ...(window.PHASE2_BANKS.past_2023_27q || []),
       ...(window.PHASE2_BANKS.past_co450 || []),
+      ...(window.PHASE2_BANKS.vuim_set1 || []),
       ...(window.PHASE2_BANKS.guideline || [])
     ];
 

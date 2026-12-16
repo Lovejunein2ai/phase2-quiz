@@ -513,5 +513,185 @@ window.PHASE2_BANKS.guideline = [
     ],
     answer: 3,
     exp: "합주역기이설(合主逆氣而泄): He-Sea(합혈)는 육부(Fu organs)·위장·대소장 질환, 구토(역기), 설사를 다스립니다!"
+  },
+  {
+    id: "GD-30",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · AC410 Clinical Techniques",
+    cat: "Point & Needling",
+    q: "Before palpating or draping a patient during an acupuncture session (AC410), what must the clinician obtain and confirm first?",
+    ko: "시술 중 환자를 촉진(palpation)하거나 드레이핑(draping)하기 전에 시술자가 반드시 먼저 확인·획득해야 하는 것은?",
+    options: [
+      "Explicit touch/informed consent and appropriate draping exposing only the treatment area",
+      "Full removal of all clothing before explaining the procedure",
+      "Immediate insertion of the needle before asking about comfort",
+      "Signing the clinical workbook before the treatment starts"
+    ],
+    answer: 0,
+    exp: "AC410 핵심: Touch consent(촉진·노출 동의)를 먼저 구하고, 시술 부위만 노출되도록 적절한 draping과 편안한 positioning을 확보해야 합니다!"
+  },
+  {
+    id: "GD-31",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · AC410 Needle Selection",
+    cat: "Point & Needling",
+    q: "Which needle gauge and length is standard for muscular leg points such as ST36 (Zusanli) or SP9 (Yinlingquan), versus shallow distal points on the foot/hand like LV3 or ST44?",
+    ko: "ST36(족삼리)·SP9(음릉천) 같은 다리 근육 부위와 LV3·ST44 같은 손발 말단 부위의 표준 침 굵기(gauge) 및 길이 선택은?",
+    options: [
+      "Muscular leg points: 30–34G, 1.0–1.5 cun / Shallow distal foot/hand points: 34–38G, 0.5–1.0 cun",
+      "Muscular leg points: 26G, 0.25 cun / Distal points: 28G, 3.0 cun",
+      "Always use 3.0 cun needles for all leg and foot points",
+      "Gauge number increases as the needle gets thicker (38G is thicker than 30G)"
+    ],
+    answer: 0,
+    exp: "게이지(Gauge) 숫자가 클수록 가느다란 침입니다! 다리·체간 근육 부위는 보통 30~34G·1.0~1.5촌(둔부는 2.0~3.0촌), 손발·안면 얕은 혈은 34~38G·0.5~1.0촌을 사용합니다."
+  },
+  {
+    id: "GD-32",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · AC410 Needle Manipulation",
+    cat: "Point & Needling",
+    q: "In classic Tonification (Reinforcing) vs. Sedation (Reducing) needle manipulation (AC410), which technique correctly represents Tonification?",
+    ko: "침구 수기법(AC410) 중 보법(Tonification / Reinforcing)에 해당하는 올바른 조작법은?",
+    options: [
+      "Insert slowly on exhalation, thrust heavily & lift gently, rotate gently/small amplitude, withdraw quickly on inhalation and close the hole",
+      "Insert rapidly on inhalation, lift forcefully & thrust gently, leave the hole open upon withdrawal",
+      "Use large amplitude >360° rotation with vigorous lifting and thrusting",
+      "Needle against the direction of the channel flow rapidly"
+    ],
+    answer: 0,
+    exp: "보법(Tonifying): 날숨에 천천히 자입 → 중삽경체(누를 때 힘주어 깊게, 뺄 때 가볍게) · 약한 회전 → 들숨에 빠르게 발침 후 침공 막기(Close hole)! 사법은 정반대 + 침공 열어둠."
+  },
+  {
+    id: "GD-33",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · WM550 Emergency Documentation",
+    cat: "Clinic & Law",
+    q: "When managing a Red Flag or emergency referral (WM550), what legal and clinical documentation is essential in the patient chart?",
+    ko: "적신호(Red Flag) 또는 응급 의뢰 상황(WM550) 발생 시 법적·임상적으로 반드시 차트에 기록해야 하는 항목은?",
+    options: [
+      "Exact time, objective vital signs/symptoms, supervisor notification, referral recommendation explained to patient, and patient response/transport action",
+      "Personal opinion that the patient was overreacting, without recording times",
+      "Wait until the next day to document if the clinic is busy",
+      "Verbal report only; written charting is unnecessary if 911 is called"
+    ],
+    answer: 0,
+    exp: "WM550 법적·문서화 원칙: 정확한 시각, 객관적 활력징후 및 증상, 슈퍼바이저 보고, 환자에게 설명한 의뢰 내용, 911/이송 조치 및 환자 반응을 즉시 객관적으로 기록해야 법적 보호를 받습니다."
+  },
+  {
+    id: "GD-34",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · Practical 25 Points",
+    cat: "Point & Needling",
+    q: "For Practical Exam Point Location: How do you distinguish BL60 (Kunlun), BL62 (Shenmai), and BL63 (Jinmen) around the lateral ankle?",
+    ko: "실기 25혈 감별: 외측 복사뼈(lateral malleolus) 주변 BL60(곤륜), BL62(신맥), BL63(금문)의 정확한 위치 구분은?",
+    options: [
+      "BL60: midway between lateral malleolus prominence & Achilles tendon / BL62: directly below lateral malleolus / BL63: anterior-inferior to BL62 in depression lateral to cuboid",
+      "BL60: below medial malleolus / BL62: 3 cun above lateral malleolus / BL63: between 4th and 5th metatarsals",
+      "BL60: at the lateral corner of 5th toenail / BL62: on Achilles tendon / BL63: in popliteal fossa",
+      "BL62 and BL63 are both 2 cun above the lateral malleolus"
+    ],
+    answer: 0,
+    exp: "실기 단골 3형제! BL60 곤륜(외과첨과 아킬레스건 중점) / BL62 신맥(외과첨 직하 0.5촌 오목한 곳) / BL63 금문(외과 전하방, BL62 앞아래 입방골 외측 오목한 곳)."
+  },
+  {
+    id: "GD-35",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · Practical 25 Points",
+    cat: "Point & Needling",
+    q: "For Practical Exam Point Location: Compare LV3, LV4, LV5, LV6, and LV8 on the Liver channel. Where is LV5 (Ligou) located?",
+    ko: "실기 25혈 감별: 간경(LV3·4·5·6·8) 중 낙혈인 LV5(여구, Ligou)의 정확한 위치는?",
+    options: [
+      "5 cun superior to the prominence of the medial malleolus, on the midline of the medial surface of the tibia",
+      "7 cun superior to the medial malleolus, on the medial border of the tibia",
+      "1 cun anterior to the medial malleolus, medial to tibialis anterior tendon",
+      "At the medial end of the popliteal crease, anterior to semimembranosus/semitendinosus"
+    ],
+    answer: 0,
+    exp: "간경 실기 5혈 정리: LV3 태충(1·2중족골 사이) / LV4 중봉(내과 전방 정강근건 안쪽) / LV5 여구(내과첨 위 5촌 경골 내측면 중앙!) / LV6 중도(내과첨 위 7촌 경골 내측면 중앙) / LV8 곡천(무릎 안쪽 오목한 끝)."
+  },
+  {
+    id: "GD-36",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · Practical 25 Points",
+    cat: "Point & Needling",
+    q: "For Practical Exam Point Location: How are GB34, GB36, GB40, and GB41 located along the Gallbladder channel?",
+    ko: "실기 25혈 감별: 담경 실기 4혈(GB34, GB36, GB40, GB41)의 위치 연결이 모두 옳은 것은?",
+    options: [
+      "GB34: anterior-inferior to fibular head / GB36: 7 cun above lateral malleolus (anterior to fibula) / GB40: anterior-inferior to lateral malleolus / GB41: proximal to 4th-5th metatarsal junction",
+      "GB34: 3 cun above lateral malleolus / GB36: 5 cun above lateral malleolus / GB40: behind lateral malleolus / GB41: between 1st-2nd metatarsals",
+      "GB34: medial knee / GB36: 7 cun above medial malleolus / GB40: below medial malleolus / GB41: 4th toe nail corner",
+      "GB36 is 3 cun above the lateral malleolus, same level as SP6"
+    ],
+    answer: 0,
+    exp: "담경 실기 4혈: GB34 양릉천(비골두 전하방) / GB36 외구(외과첨 위 7촌, 비골 앞쪽 — 극혈!) / GB40 구허(외과 전하방 오목한 곳) / GB41 족임읍(4·5중족골 접합부 앞, 소지신근건 외측)."
+  },
+  {
+    id: "GD-37",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · Practical 25 Points",
+    cat: "Point & Needling",
+    q: "For Practical Exam Point Location: Where are SP3, SP4, and SP10 located on the Spleen channel?",
+    ko: "실기 25혈 감별: 비경(SP3, SP4, SP10)의 정확한 취혈 위치로 옳은 것은?",
+    options: [
+      "SP3: proximal-inferior to 1st MTP head / SP4: distal-inferior to base of 1st metatarsal / SP10: 2 cun superior to superior-medial border of patella on VMO bulge",
+      "SP3: distal to 1st MTP joint / SP4: 3 cun above medial malleolus / SP10: lateral to patella",
+      "SP3: base of 1st metatarsal / SP4: 1 cun below medial malleolus / SP10: midpoint of popliteal crease",
+      "SP10 is 3 cun inferior to the patella, lateral to the tibia"
+    ],
+    answer: 0,
+    exp: "비경 실기: SP3 태백(제1중족지절관절 뒤아래 적백육제) / SP4 공손(제1중족골 기저부 앞아래 적백육제) / SP6 삼음교(내과첨 위 3촌 경골 후연) / SP9 음릉천(경골 내측과 아래) / SP10 혈해(슬개골 내상연 위 2촌 내측광근 융기)."
+  },
+  {
+    id: "GD-38",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · Practical 25 Points",
+    cat: "Point & Needling",
+    q: "For Practical Exam Point Location: Compare KI3 (K3), KI6 (K6), KI7 (K7), and KI10 (K10). Where is KI10 (Yingu) located?",
+    ko: "실기 25혈 감별: 신경 실기 4혈(K3, K6, K7, K10) 중 K10(음곡, Yingu)의 위치는?",
+    options: [
+      "At the medial end of the popliteal crease, between the tendons of semitendinosus and semimembranosus",
+      "1 cun directly below the medial malleolus",
+      "2 cun above K3 on the anterior border of the Achilles tendon",
+      "Midway between the medial malleolus and Achilles tendon"
+    ],
+    answer: 0,
+    exp: "신경 실기 4혈: K3 태계(내과첨-아킬레스건 중점) / K6 조해(내과첨 직하 1촌 오목) / K7 부류(K3 위 2촌 아킬레스건 앞) / K10 음곡(슬와횡문 내측 끝, 반건양근건과 반막양근건 사이!)."
+  },
+  {
+    id: "GD-39",
+    deck: "guideline",
+    past: false,
+    freq: 1,
+    source: "VUIM Blueprint · Practical CNT Protocol",
+    cat: "Safety & CNT",
+    q: "During the Practical CNT Protocol (50% of Practical Exam), what is the correct sequence for setting up and cleaning up?",
+    ko: "실기 CNT 프로토콜(실기 50% 비중)에서 준비·시술·정리의 올바른 순서와 원칙은?",
+    options: [
+      "Hand hygiene → Clean field on barrier → Prepare sterile supplies → Swab point with 70% alcohol & let dry → Needle insertion/withdrawal into sharps → Dirty cotton to biohazard/trash → Hand hygiene",
+      "Put on clean field directly on patient bed without barrier → Place sharps container on top of clean field",
+      "Blow on alcohol-swabbed point to dry it faster before insertion",
+      "Wash hands only after removing gloves if not visibly soiled"
+    ],
+    answer: 0,
+    exp: "CNT 실기 감점 0순위: 손위생 → 방수/종이깔개(clean barrier) 위 Clean Field 세팅(Sharps 통은 Clean field 밖에!) → 70% 알코올 소독 후 자연건조 → 발침 즉시 Sharps 폐기 → 사용한 솜은 오염물통 → 마무리 손위생!"
   }
 ];

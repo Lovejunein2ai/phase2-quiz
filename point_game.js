@@ -137,6 +137,135 @@
     { key: "Zang", ko: "장회 (臟會)", point: "LV13", color: "#d8b4fe", tip: "오장(Zang)의 회혈 = LV13 (장문, 비 모혈)" }
   ];
 
+  // Official VUIM Phase Exam 2 Practical 25 Points (K3..BL63)
+  const PRACTICAL_25 = [
+    { code: "K3", alt: "KI3", ko: "태계 (Taixi)", zone: "medial", tag: "원혈 · 수토혈", color: "#93c5fd",
+      locEn: "Depression between prominence of medial malleolus and Achilles tendon",
+      locKo: "안쪽복사뼈 융기와 아킬레스건 사이 중점 오목한 곳",
+      needle: "직자 0.5–1.0 cun",
+      tip: "뒤=K3 태계 / 직하1촌=K6 조해 / K3 위2촌=K7 부류" },
+    { code: "K6", alt: "KI6", ko: "조해 (Zhaohai)", zone: "medial", tag: "음교맥 교회혈", color: "#93c5fd",
+      locEn: "1 cun directly below prominence of medial malleolus, in depression below inferior border",
+      locKo: "안쪽복사뼈 융기 직하 1촌, 복사뼈 아래 오목한 곳",
+      needle: "직자 0.3–0.5 cun",
+      tip: "반대편 외측 대응혈 = BL62 신맥 (외과 직하 0.5촌)" },
+    { code: "K7", alt: "KI7", ko: "부류 (Fuliu)", zone: "medial", tag: "경금혈 · 신모혈", color: "#93c5fd",
+      locEn: "2 cun directly superior to K3, on anterior border of Achilles tendon",
+      locKo: "K3(태계) 직상 2촌, 아킬레스건 앞쪽 모서리",
+      needle: "직자 0.5–1.0 cun",
+      tip: "KI8 교신(경골 후연)에서 뒤로 0.5촌! 다한·도한 조절 핵심" },
+    { code: "K10", alt: "KI10", ko: "음곡 (Yingu)", zone: "knee", tag: "합수혈 · 본혈", color: "#93c5fd",
+      locEn: "Medial end of popliteal crease, between tendons of semitendinosus and semimembranosus",
+      locKo: "무릎 굽히고 오금주름 내측 끝, 반건양근건과 반막양근건 사이",
+      needle: "직자 1.0–1.5 cun",
+      tip: "두 힘줄 사이 = K10 음곡 / 두 힘줄 앞쪽 = LV8 곡천" },
+    { code: "LV3", alt: "LR3", ko: "태충 (Taichong)", zone: "lateral", tag: "원혈 · 수토혈", color: "#d8b4fe",
+      locEn: "Dorsum of foot, depression distal to junction of 1st and 2nd metatarsal bones",
+      locKo: "발등 제1·2중족골 접합부 바로 앞쪽 오목한 곳",
+      needle: "직자 0.5–0.8 cun (족배동맥 주의)",
+      tip: "사관혈(LI4+LV3). 임신부 주의" },
+    { code: "LV4", alt: "LR4", ko: "중봉 (Zhongfeng)", zone: "medial", tag: "경금혈", color: "#d8b4fe",
+      locEn: "1 cun anterior to medial malleolus, depression medial to tibialis anterior tendon",
+      locKo: "안쪽복사뼈 앞 1촌, 앞정강근힘줄(전경골근건) 안쪽 오목한 곳",
+      needle: "직자 0.3–0.5 cun",
+      tip: "전경골근건 안쪽 = LV4 중봉 / 바깥쪽 = ST41 해계" },
+    { code: "LV5", alt: "LR5", ko: "여구 (Ligou)", zone: "medial", tag: "낙혈", color: "#d8b4fe",
+      locEn: "5 cun above medial malleolus prominence, on midline of medial surface of tibia",
+      locKo: "안쪽복사뼈 위 5촌, 경골 내측면(뼈 위) 정중앙",
+      needle: "사자/횡자 0.5–0.8 cun (뼈 따라 뒤로)",
+      tip: "경골 뼈면 중앙 위! (SP6는 경골 뒤쪽 모서리)" },
+    { code: "LV6", alt: "LR6", ko: "중도 (Zhongdu)", zone: "medial", tag: "극혈", color: "#d8b4fe",
+      locEn: "7 cun above medial malleolus prominence, on midline of medial surface of tibia",
+      locKo: "안쪽복사뼈 위 7촌, 경골 내측면 정중앙",
+      needle: "사자/횡자 0.5–0.8 cun",
+      tip: "LV5(5촌)와 같은 선상 위쪽 7촌! 외측 7촌 = GB36 외구" },
+    { code: "LV8", alt: "LR8", ko: "곡천 (Ququan)", zone: "knee", tag: "합수혈 · 간모혈", color: "#d8b4fe",
+      locEn: "Knee flexed, medial end of knee crease, anterior to semimembranosus/semitendinosus tendons",
+      locKo: "무릎 굽히고 오금주름 내측 끝 앞쪽, 대퇴골 내측상과 뒤 오목한 곳",
+      needle: "직자 1.0–1.5 cun",
+      tip: "힘줄 앞쪽 = LV8 / 힘줄 사이 = K10" },
+    { code: "SP3", alt: "SP3", ko: "태백 (Taibai)", zone: "medial", tag: "원혈 · 수토 · 본혈", color: "#cbd5e1",
+      locEn: "Medial foot, proximal and inferior to head of 1st metatarsal at red-white skin junction",
+      locKo: "엄지발가락 뒤, 제1중족지절관절(머리) 뒤아래 적백육제",
+      needle: "직자 0.5–0.8 cun",
+      tip: "머리 뒤 = SP3 태백 / 기저부 앞 = SP4 공손" },
+    { code: "SP4", alt: "SP4", ko: "공손 (Gongsun)", zone: "medial", tag: "낙혈 · 충맥 교회혈", color: "#cbd5e1",
+      locEn: "Medial foot, depression distal and inferior to base of 1st metatarsal at red-white junction",
+      locKo: "제1중족골 기저부(몸쪽 끝) 앞아래 적백육제 (SP3 뒤 약 1촌)",
+      needle: "직자 0.6–1.0 cun",
+      tip: "PC6(내관)과 팔맥교회혈 짝꿍 (심·흉·위)" },
+    { code: "SP6", alt: "SP6", ko: "삼음교 (Sanyinjiao)", zone: "medial", tag: "족3음경 교회혈", color: "#cbd5e1",
+      locEn: "3 cun directly above medial malleolus prominence, just posterior to medial border of tibia",
+      locKo: "안쪽복사뼈 위 3촌, 경골 내측 뒤쪽 모서리 바로 뒤",
+      needle: "직자 1.0–1.5 cun",
+      tip: "⚠️ 임신 금기혈! SP·LV·KI 3음경 교차" },
+    { code: "SP9", alt: "SP9", ko: "음릉천 (Yinlingquan)", zone: "medial", tag: "합수혈 · 거습", color: "#cbd5e1",
+      locEn: "Depression in angle formed by inferior border of medial tibial condyle and posterior border of tibia",
+      locKo: "경골 내측과 아래모서리와 경골 후연이 만나는 오목한 곳",
+      needle: "직자 1.0–1.5 cun",
+      tip: "외측 무릎 대응혈 = GB34 양릉천 (비골두 전하방)" },
+    { code: "SP10", alt: "SP10", ko: "혈해 (Xuehai)", zone: "knee", tag: "청혈 · 활혈", color: "#cbd5e1",
+      locEn: "Knee flexed, 2 cun above superior-medial border of patella on vastus medialis bulge",
+      locKo: "슬개골 내상연 위 2촌, 내측광근(VMO) 볼록한 융기 위",
+      needle: "직자 1.0–1.5 cun",
+      tip: "외측 대응혈 = ST34 양구 (슬개골 외상연 위 2촌)" },
+    { code: "ST34", alt: "ST34", ko: "양구 (Liangqiu)", zone: "knee", tag: "극혈", color: "#bef264",
+      locEn: "Knee flexed, 2 cun above superior-lateral border of patella, between vastus lateralis & rectus femoris",
+      locKo: "슬개골 외상연 위 2촌, 외측광근과 대퇴직근 사이",
+      needle: "직자 1.0–1.2 cun",
+      tip: "위경 급성 위통·유방염 특효 극혈! 내측은 SP10" },
+    { code: "ST36", alt: "ST36", ko: "족삼리 (Zusanli)", zone: "lateral", tag: "합토 · 본혈 · 사총혈", color: "#bef264",
+      locEn: "3 cun inferior to ST35 (Dubi), 1 finger-breadth lateral to anterior crest of tibia",
+      locKo: "독비(ST35, 외측 슬안) 아래 3촌, 경골 앞능선 바깥쪽 1횡지",
+      needle: "직자 1.0–2.0 cun",
+      tip: "1횡지 = ST36 족삼리 / 2횡지 = ST40 풍륭" },
+    { code: "ST40", alt: "ST40", ko: "풍륭 (Fenglong)", zone: "lateral", tag: "낙혈 · 거담 1위", color: "#bef264",
+      locEn: "8 cun above lateral malleolus (midway ST35–ST41), 2 finger-breadths lateral to anterior tibial crest",
+      locKo: "외과첨 위 8촌(정강이 중점), 경골 앞능선 바깥쪽 2횡지 (ST38 옆 1횡지)",
+      needle: "직자 1.0–1.5 cun",
+      tip: "반드시 2횡지(외측)! ST38 조구보다 바깥쪽" },
+    { code: "ST44", alt: "ST44", ko: "내정 (Neiting)", zone: "lateral", tag: "형수혈 · 청위열", color: "#bef264",
+      locEn: "Dorsum of foot, between 2nd and 3rd toes, proximal to web margin at red-white junction",
+      locKo: "둘째·셋째 발가락 사이 물갈퀴 끝 바로 뒤 적백육제",
+      needle: "직자/사자 0.5–0.8 cun",
+      tip: "위화(치통·구취) 끄는 형혈" },
+    { code: "GB34", alt: "GB34", ko: "양릉천 (Yanglingquan)", zone: "lateral", tag: "근회 · 합토 · 하합혈", color: "#86efac",
+      locEn: "Depression anterior and inferior to the head of the fibula",
+      locKo: "종아리뼈 머리(비골두) 앞아래 오목한 곳",
+      needle: "직자 1.0–1.5 cun (총비골신경 주의)",
+      tip: "내측 대응혈 = SP9 음릉천" },
+    { code: "GB36", alt: "GB36", ko: "외구 (Waiqiu)", zone: "lateral", tag: "극혈", color: "#86efac",
+      locEn: "7 cun above prominence of lateral malleolus, on anterior border of fibula",
+      locKo: "외측 복사뼈 위 7촌, 비골 앞쪽 모서리",
+      needle: "직자 1.0–1.5 cun",
+      tip: "비골 앞 = GB36 외구(담 극혈) / 비골 뒤 = GB35 양교(양유 극혈)" },
+    { code: "GB40", alt: "GB40", ko: "구허 (Qiuxu)", zone: "lateral", tag: "원혈", color: "#86efac",
+      locEn: "Anterior and inferior to lateral malleolus, depression lateral to extensor digitorum longus tendon",
+      locKo: "외측 복사뼈 전하방, 긴발가락폄근 힘줄 바깥쪽 오목한 곳",
+      needle: "직자 0.5–0.8 cun",
+      tip: "발목 염좌·협통 다빈도" },
+    { code: "GB41", alt: "GB41", ko: "족임읍 (Zulinqi)", zone: "lateral", tag: "수목 · 본혈 · 대맥", color: "#86efac",
+      locEn: "Dorsum of foot, distal to junction of 4th and 5th metatarsals, lateral to EDL tendon to 5th toe",
+      locKo: "제4·5중족골 접합부 앞쪽, 소지신근건 외측 오목한 곳",
+      needle: "직자 0.5–0.8 cun",
+      tip: "SJ5(외관)과 팔맥교회혈 짝꿍 (대맥)" },
+    { code: "BL60", alt: "UB60", ko: "곤륜 (Kunlun)", zone: "lateral", tag: "경화혈", color: "#7dd3fc",
+      locEn: "Depression midway between prominence of lateral malleolus and Achilles tendon",
+      locKo: "외측 복사뼈 융기와 아킬레스건 사이 중점 오목한 곳",
+      needle: "직자 0.5–0.8 cun",
+      tip: "⚠️ 임신 금기혈! 내측 반대편 = K3 태계" },
+    { code: "BL62", alt: "UB62", ko: "신맥 (Shenmai)", zone: "lateral", tag: "양교맥 교회혈", color: "#7dd3fc",
+      locEn: "Directly below prominence of lateral malleolus (0.5 cun inferior), between malleolus and calcaneus",
+      locKo: "외측 복사뼈 융기 직하 약 0.5촌, 복사뼈와 종골 사이 오목한 곳",
+      needle: "직자 0.3–0.5 cun",
+      tip: "SI3(후계)와 팔맥교회혈 짝꿍! 내측 = K6 조해" },
+    { code: "BL63", alt: "UB63", ko: "금문 (Jinmen)", zone: "lateral", tag: "극혈", color: "#7dd3fc",
+      locEn: "Anterior and inferior to BL62, depression lateral to cuboid bone (posterior to 5th MT tuberosity)",
+      locKo: "BL62 전하방, 입방골 외측 오목한 곳 (제5중족골 조면 바로 뒤)",
+      needle: "직자 0.3–0.5 cun",
+      tip: "외과 앞아래 3대: GB40(위쪽) / BL62(직하) / BL63(앞아래)" }
+  ];
+
   const SCOPES = [
     { key: "all_shu", label: "🖐️ 오수혈 전체 (60혈)" },
     { key: "yin_shu", label: "🌙 음경 오수혈 (30혈)" },
@@ -320,6 +449,19 @@
   let matchTimerInterval = null;
   let matchElapsedSec = 0;
   let matchLock = false;
+
+  // Practical 25 Points state
+  let pracZone = "all"; // all | medial | lateral | knee
+  let pracMode = "quiz"; // study | quiz
+  let pracHideCode = false;
+  let pracRevealed = {};
+  let pracQueue = [];
+  let pracIdx = 0;
+  let pracScore = 0;
+  let pracCombo = 0;
+  let pracAnswered = null;
+  let pracWrongs = [];
+  let pracRetryOnly = false;
 
   // ========================================================================
   // BOARD FILL-IN DRILL LOGIC (핵심: 빈자리 숫자 채우기 + 틀리면 삐!)
@@ -1017,6 +1159,7 @@
       <div class="pg-top-card">
         <div class="pg-subtabs">
           <button class="pg-subtab ${subMode === "board" ? "active" : ""}" onclick="PG.setSubMode('board')">🧩 표 빈칸 숫자 채우기</button>
+          <button class="pg-subtab ${subMode === "practical" ? "active" : ""}" onclick="PG.setSubMode('practical')">📍 실기 25혈 위치·자침</button>
           <button class="pg-subtab ${subMode === "speed" ? "active" : ""}" onclick="PG.setSubMode('speed')">⚡ 스피드 콤보 퀴즈</button>
           <button class="pg-subtab ${subMode === "match" ? "active" : ""}" onclick="PG.setSubMode('match')">🃏 카드 짝맞추기</button>
         </div>
@@ -1032,6 +1175,7 @@
 
     let bodyHtml = "";
     if (subMode === "board") bodyHtml = renderBoardHtml();
+    else if (subMode === "practical") bodyHtml = renderPracticalHtml();
     else if (subMode === "speed") bodyHtml = renderSpeedHtml();
     else bodyHtml = renderMatchHtml();
 
@@ -1468,6 +1612,190 @@
     `;
   }
 
+  // ========================================================================
+  // MODE 4: PRACTICAL 25 POINTS (실기 지정 25혈 위치·자침 암기)
+  // ========================================================================
+  function getPracFiltered() {
+    if (pracZone === "all") return PRACTICAL_25;
+    return PRACTICAL_25.filter(p => p.zone === pracZone);
+  }
+
+  function startPracticalQuiz(retryItems = null) {
+    pracMode = "quiz";
+    pracRetryOnly = !!retryItems;
+    const pool = retryItems || getPracFiltered();
+    pracQueue = shuffle(pool).map(p => {
+      const sameZone = PRACTICAL_25.filter(x => x.code !== p.code && x.zone === p.zone);
+      const otherZone = PRACTICAL_25.filter(x => x.code !== p.code && x.zone !== p.zone);
+      const dPool = [...shuffle(sameZone), ...shuffle(otherZone)].slice(0, 3).map(x => x.code);
+      return {
+        ...p,
+        options: shuffle([p.code, ...dPool])
+      };
+    });
+    pracIdx = 0;
+    pracScore = 0;
+    pracCombo = 0;
+    pracAnswered = null;
+    pracWrongs = [];
+    renderGameView();
+  }
+
+  function answerPractical(chosen) {
+    if (pracAnswered) return;
+    ensureAudio();
+    const item = pracQueue[pracIdx];
+    const isCorrect = chosen === item.code;
+    pracAnswered = { chosen, isCorrect };
+    if (isCorrect) {
+      playChimeRight();
+      pracCombo++;
+      pracScore += 100 + Math.min(pracCombo - 1, 10) * 20;
+      if (pracCombo > gameSave.bestCombo) gameSave.bestCombo = pracCombo;
+      gameSave.mastered[`prac_${item.code}`] = true;
+      saveGameSave();
+    } else {
+      playBeepWrong();
+      pracCombo = 0;
+      pracWrongs.push(item);
+    }
+    renderGameView();
+  }
+
+  function nextPractical() {
+    pracIdx++;
+    pracAnswered = null;
+    if (pracIdx >= pracQueue.length && pracWrongs.length === 0) playFanfare();
+    renderGameView();
+  }
+
+  function renderPracticalHtml() {
+    if (pracMode === "quiz" && !pracQueue.length) {
+      startPracticalQuiz();
+      return "";
+    }
+
+    const zones = [
+      { key: "all", label: "📍 전체 25혈" },
+      { key: "medial", label: "🦵 안쪽 정강이·발 (10혈)" },
+      { key: "lateral", label: "🦶 바깥쪽 정강이·발 (11혈)" },
+      { key: "knee", label: "🦴 무릎·허벅지 (4혈)" }
+    ];
+
+    const topPanel = `
+      <div class="filter-panel" style="margin-bottom:10px;">
+        <div class="deck-grid" style="margin-bottom:8px;">
+          ${zones.map(z => `
+            <button class="pill ${pracZone === z.key ? "active" : ""}" onclick="PG.setPracZone('${z.key}')">${z.label}</button>
+          `).join("")}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn ${pracMode === "quiz" ? "fire" : ""}" onclick="PG.startPracQuiz()">🧠 실기 25혈 위치 퀴즈 (틀리면 삐!)</button>
+            <button class="btn ${pracMode === "study" ? "primary" : ""}" onclick="PG.setPracStudy()">📖 25혈 랜드마크 카드 보기</button>
+            ${pracMode === "study" ? `
+              <button class="btn ${pracHideCode ? "active-toggle" : ""}" onclick="PG.togglePracHide()">
+                ${pracHideCode ? "🙈 혈명 가림 ON (눌러서 확인)" : "👁️ 혈명 가리고 암기"}
+              </button>
+            ` : ""}
+          </div>
+          ${pracMode === "quiz" ? `<span style="font-weight:800;">점수 <b style="color:var(--accent);">${pracScore}</b> · 🔥 ${pracCombo}</span>` : ""}
+        </div>
+      </div>
+    `;
+
+    if (pracMode === "study") {
+      const list = getPracFiltered();
+      return topPanel + list.map(p => {
+        const masked = pracHideCode && !pracRevealed[p.code];
+        return `
+          <div class="cram-item" style="cursor:pointer;" onclick="PG.revealPrac('${p.code}')">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge" style="background:${p.color}; color:#0f172a; font-size:0.95rem;">
+                  ${masked ? "??? (눌러서 확인)" : `${p.code} (${p.alt}) · ${p.ko}`}
+                </span>
+                <span class="badge badge-cat">${p.tag}</span>
+              </div>
+              <span style="font-size:0.8rem; font-weight:800; color:var(--fire);">${p.needle}</span>
+            </div>
+            <div style="font-weight:700; font-size:0.96rem; margin-bottom:4px;">${esc(p.locKo)}</div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">${esc(p.locEn)}</div>
+            <div style="font-size:0.84rem; color:var(--accent); font-weight:700;">💡 ${esc(p.tip)}</div>
+          </div>`;
+      }).join("");
+    }
+
+    if (pracIdx >= pracQueue.length) {
+      const rightCnt = pracQueue.length - pracWrongs.length;
+      return topPanel + `
+        <div class="result-card">
+          <div style="font-size:1.4rem; font-weight:900; color:var(--ok); margin-bottom:6px;">🎉 실기 혈자리 ${pracQueue.length}개 완주!</div>
+          <p style="color:var(--text-muted); margin-bottom:16px;">정답 ${rightCnt} / ${pracQueue.length} · 점수 ${pracScore}점</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px;">
+            ${pracWrongs.length ? `<button class="btn fire" onclick="PG.retryPracWrongs()">❌ 틀린 ${pracWrongs.length}개만 재도전</button>` : ""}
+            <button class="btn primary" onclick="PG.startPracQuiz()">🔄 다시 퀴즈 풀기</button>
+          </div>
+          ${pracWrongs.length ? `
+            <div style="text-align:left; border-top:1px solid var(--border); padding-top:12px;">
+              ${pracWrongs.map(w => `
+                <div class="cram-item" style="padding:10px;">
+                  <div style="font-weight:800; color:var(--ok);">${w.code} (${w.ko}) · ${w.needle}</div>
+                  <div style="font-size:0.88rem; margin-top:4px;">${esc(w.locKo)}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>`;
+    }
+
+    const item = pracQueue[pracIdx];
+    const pct = Math.round((pracIdx / pracQueue.length) * 100);
+    return topPanel + `
+      <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      <div class="quiz-card">
+        <div class="q-meta">
+          <div class="badges">
+            <span class="badge badge-past">📍 실기 25혈 위치 맞추기</span>
+            <span class="badge badge-cat">${item.tag}</span>
+          </div>
+          <span class="q-counter" style="margin:0;">${pracIdx + 1} / ${pracQueue.length}</span>
+        </div>
+        <p class="q-text" style="font-size:1.12rem; margin-bottom:6px;">${esc(item.locEn)}</p>
+        <div class="q-ko" style="margin-bottom:16px;">🇰🇷 ${esc(item.locKo)}</div>
+        <div class="pg-opt-grid">
+          ${item.options.map(opt => {
+            const pObj = PRACTICAL_25.find(x => x.code === opt);
+            let cls = "pg-opt-btn";
+            if (pracAnswered) {
+              if (opt === item.code) cls += " correct";
+              else if (opt === pracAnswered.chosen) cls += " wrong";
+            }
+            return `
+              <button class="${cls}" ${pracAnswered ? "disabled" : ""} onclick="PG.answerPrac('${opt}')">
+                <span class="pg-pt-code">${opt}</span>
+                ${pracAnswered && pObj ? `<small class="pg-pt-ko">${pObj.ko}</small>` : ""}
+              </button>`;
+          }).join("")}
+        </div>
+        ${pracAnswered ? `
+          <div class="exp-box ${pracAnswered.isCorrect ? "" : "wrong-exp"}" style="margin-top:14px;">
+            <div class="exp-title" style="color:${pracAnswered.isCorrect ? "var(--ok)" : "var(--err)"};">
+              ${pracAnswered.isCorrect ? "✅ 정답!" : `🔊 삐! 오답 — 정답: ${item.code} (${item.ko})`}
+            </div>
+            <div class="exp-body">
+              <b>자침:</b> ${esc(item.needle)}<br>
+              <b>구분 포인트:</b> ${esc(item.tip)}
+            </div>
+          </div>
+          <button class="btn primary" style="width:100%; justify-content:center; padding:13px; margin-top:12px;" onclick="PG.nextPrac()">
+            ${pracIdx + 1 >= pracQueue.length ? "결과 보기 🏁" : "다음 혈자리 →"}
+          </button>
+        ` : ""}
+      </div>
+    `;
+  }
+
   // Physical keyboard support for board keypad!
   document.addEventListener("keydown", e => {
     const viewGame = document.getElementById("viewGame");
@@ -1611,6 +1939,37 @@
     },
     clickMatch(uid) {
       clickMatchCard(uid);
-    }
+    },
+    setPracZone(z) {
+      ensureAudio();
+      pracZone = z;
+      pracRevealed = {};
+      if (pracMode === "quiz") startPracticalQuiz();
+      else renderGameView();
+    },
+    startPracQuiz() {
+      ensureAudio();
+      startPracticalQuiz();
+    },
+    retryPracWrongs() {
+      startPracticalQuiz(pracWrongs);
+    },
+    setPracStudy() {
+      pracMode = "study";
+      renderGameView();
+    },
+    togglePracHide() {
+      pracHideCode = !pracHideCode;
+      pracRevealed = {};
+      renderGameView();
+    },
+    revealPrac(code) {
+      if (pracHideCode) {
+        pracRevealed[code] = !pracRevealed[code];
+        renderGameView();
+      }
+    },
+    answerPrac: answerPractical,
+    nextPrac: nextPractical
   };
 })();
